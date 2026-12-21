@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水位控制器 · 陈勇昌的项目作品集</title>
+  <meta name="description" content="基于 NE555 的三探针双阈值水位控制器：缺水自启、满水自停，用回差区间与 RC 滤波解决临界点继电器抖动，全程不使用单片机。">
+  <meta property="og:title" content="水位控制器 · NE555 三探针双阈值控制">
+  <meta property="og:description" content="独立完成的水位控制器项目：系统方案、阈值网络、继电器驱动、调试记录与功能测试。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yunshengcyc-coder.github.io/water-level-controller/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="陈勇昌的项目作品集，返回首页">
+      <span class="brand-mark" aria-hidden="true">CY</span>
+      <span class="brand-text">
+        <strong>陈勇昌</strong>
+        <span>Hardware &amp; Embedded</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html" aria-current="page">水位控制器</a>
+      <a href="../water-temperature-control/index.html">水温控制系统</a>
+      <a class="nav-ext" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span class="sep">/</span>
+        <span>项目 01</span><span class="sep">/</span>
+        <span>水位控制器</span>
+      </nav>
+
+      <div class="project-hero-grid">
+        <div>
+          <p class="eyebrow orange">Project 01 / Analog Control</p>
+          <h1>水位控制器</h1>
+          <p class="project-sub">
+            基于 NE555 的三探针双阈值控制：<strong>缺水自启、满水自停</strong>；
+            用回差区间和 RC 滤波把临界点的继电器抖动压下去，全程不使用单片机。
+          </p>
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>独立完成</dd></div>
+            <div><dt>Timeline</dt><dd>2026.05 – 2026.06</dd></div>
+            <div><dt>Course</dt><dd>电子技术课程设计</dd></div>
+            <div><dt>Stack</dt><dd>NE555 · 5 V · 继电器</dd></div>
+            <div><dt>Output</dt><dd>面包板实物 + 功能测试</dd></div>
+          </dl>
+        </div>
+
+        <aside class="key-card" aria-label="关键参数">
+          <p class="eyebrow light">Key Facts / 关键参数</p>
+          <dl>
+            <div class="key-row"><dt>核心器件</dt><dd><strong>NE555</strong> 双比较器 + RS 锁存</dd></div>
+            <div class="key-row"><dt>检测方式</dt><dd><strong>3 探针</strong> 公共 / 低 / 高</dd></div>
+            <div class="key-row"><dt>阈值窗口</dt><dd>1/3 Vcc ～ 2/3 Vcc</dd></div>
+            <div class="key-row"><dt>执行器</dt><dd>5 V 继电器 + LED 模拟水泵</dd></div>
+            <div class="key-row"><dt>单片机</dt><dd><strong>0</strong> · 纯硬件实现</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-content">
+    <div class="container content-grid">
+      <div class="content-main prose">
+        <section id="overview">
+          <div class="section-line">
+            <span class="no">01</span>
+            <h2>项目概览</h2>
+            <span class="en">Overview</span>
+          </div>
+          <p class="lead">
+            这是一个“看起来简单、做稳不容易”的纯硬件项目：用 NE555 加分立元件，让水位低于低探针时自动启泵、到达高探针时自动停泵，
+            并且在两根探针之间保持状态，避免继电器在水面临界点反复吸合。
+          </p>
+          <p>
+            课程任务明确要求不能使用单片机：用 NE555 时基电路和分立元件完成水位检测、回差控制、继电器驱动与 LED 模拟水泵。
+            我选择三探针方案：公共端固定在底部，低水位探针 B 接 NE555 的触发端，高水位探针 A 接阈值端；
+            把 NE555 内部的两个比较器和 RS 锁存器当作一个带迟滞的窗口比较器使用。
+          </p>
+          <p>
+            整个项目从方案、元件选型、面包板搭建到故障排查由我独立完成。最终实物能稳定完成
+            “缺水亮灯 → 中水位保持 → 满水灭灯 → 水位回落保持 → 低于低水位重新亮灯”的完整循环。
+          </p>
+          <div class="metrics-grid">
+            <div class="metric orange"><strong>3</strong><span>不锈钢探针<br>公共 / 低 / 高</span></div>
+            <div class="metric teal"><strong>1.67 V</strong><span>5 V 供电时的<br>内部比较器窗口</span></div>
+            <div class="metric"><strong>5 V</strong><span>面包板供电<br>LED 模拟负载</span></div>
+            <div class="metric"><strong>0</strong><span>单片机 / 固件<br>纯模拟 + 数字电路</span></div>
+          </div>
+        </section>
+
+        <section id="architecture">
+          <div class="section-line">
+            <span class="no">02</span>
+            <h2>系统方案</h2>
+            <span class="en">Signal Flow</span>
+          </div>
+          <p>
+            系统只有一条主信号链：<strong>水位变化 → 探针导通/断开 → 阈值网络电压 → NE555 翻转 → 三极管驱动继电器 → LED 模拟水泵</strong>。
+            没有程序，也没有 ADC；所有判断都由 NE555 内部比较器完成。
+          </p>
+
+          <figure class="figure" data-lightbox>
+            <img src="../assets/img/water-level-block.svg" alt="水位控制器信号链：三探针水箱、NE555 检测、光耦隔离、S9013 驱动、5V 继电器与 LED 模拟水泵" loading="lazy">
+            <figcaption><span class="fig-no">FIG. 01</span><span>系统信号链：三探针 → NE555 检测 → GPIO_IN1 → 光耦隔离继电器模块 → LED 模拟水泵。图中同时标出关键电阻、电容与 5 V 供电关系。</span></figcaption>
+          </figure>
+
+          <h3>三探针怎么接线</h3>
+          <p>
+            三根探针通过三针接口 H4 接入：公共端接 +5 V（H4-3），低水位探针接 2 脚 TRIG（H4-2），
+            高水位探针经 R8 10 kΩ 接 6 脚 THRES（H4-1）。TRIG 节点用 R2 1 MΩ 下拉、C2 0.01 µF 滤波；
+            THRES 节点用 R3 100 kΩ 下拉、C3 0.01 µF 滤波。这样“探针是否被水淹没”就变成了两个节点的电平变化。
+          </p>
+
+          <div class="spec-table-wrap">
+            <table class="spec">
+              <thead>
+                <tr><th>NE555 引脚</th><th>连接</th><th>作用</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2 · TRIG</td><td>H4-2 低水位探针；R2 1 MΩ 下拉；C2 0.01 µF 到 GND</td><td>低于 1/3 Vcc 时置位，3 脚输出高电平</td></tr>
+                <tr><td>6 · THRES</td><td>H4-1 高水位探针 → R8 10 kΩ；R3 100 kΩ 下拉；C3 0.01 µF 到 GND</td><td>高于 2/3 Vcc 时复位，3 脚输出低电平</td></tr>
+                <tr><td>4 / 8 · RESET / VCC</td><td>接 +5 V</td><td>解除复位，芯片正常工作</td></tr>
+                <tr><td>1 · GND</td><td>接 GND</td><td>与电源共地</td></tr>
+                <tr><td>5 · CONT</td><td>C5 100 nF 到 GND</td><td>稳定内部比较器参考，抑制噪声</td></tr>
+                <tr><td>3 · OUT</td><td>GPIO_IN1 → R1 1 kΩ → 光耦输入端</td><td>高电平吸合继电器，低电平释放</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>原始原理图（嘉立创 EDA）</h3>
+          <div class="photo-grid two">
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-sensing-schematic.png" alt="NE555 检测部分原理图：H4 三探针、NE555DR、R2 1M、高水位分压网络（图中 R8/R3 标注与实物相反）、C2/C3 0.01uF、C5 100nF" loading="lazy">
+              <figcaption><span class="photo-tag">DETECTION</span>检测部分：NE555DR + 三探针接口 H4 + RC 网络 + 输出 GPIO_IN1。</figcaption>
+            </figure>
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-relay-schematic.png" alt="单路光耦隔离继电器模块原理图：光耦、S9013、1N4007、5V 继电器、状态 LED" loading="lazy">
+              <figcaption><span class="photo-tag">RELAY</span>单路光耦隔离继电器模块：光耦输入 → S9013 → 5 V 线圈 → 触点输出。</figcaption>
+            </figure>
+          </div>
+          <div class="callout orange">
+            <p class="callout-title">关于原理图上的 R8 / R3 标注</p>
+            <p>
+              检测部分 EDA 图里，高水位支路标的是 R8 100K、R3 10K；但按 5 V 供电和 NE555 的 2/3 Vcc 阈值，
+              100 kΩ 串联 + 10 kΩ 下拉只能分到约 0.45 V，无法触发。实际板子上按 <strong>R8 = 10 kΩ、R3 = 100 kΩ</strong> 焊接，
+              高水位时 THRES 约 4.55 V，能可靠复位。正文、BOM 与测试记录都按实物值写，原图保留作为工程记录。
+            </p>
+          </div>
+
+          <h3>输出与负载回路</h3>
+          <p>
+            NE555 的 3 脚只负责给信号，不直接拖继电器线圈：输出 GPIO_IN1 经 R1 1 kΩ 驱动继电器模块的光耦输入端，
+            模块内部由光耦隔离，再由 S9013 驱动 5 V 继电器线圈，线圈两端反并联 1N4007 续流二极管。
+            继电器触点（COM / NO）串联限流电阻与蓝色 LED，用 LED 的亮/灭模拟水泵的启/停；
+            模块上的红色 LED 指示继电器吸合状态。
+          </p>
+          <div class="callout">
+            <p class="callout-title">为什么不是 NE555 直接驱动继电器</p>
+            <p>
+              NE555 的输出电流有限，直接带 5 V 继电器线圈余量不足；而且线圈断电时的反电动势会直接打到输出脚。
+              这里用光耦隔离继电器模块：3 脚只需驱动光耦内部的 LED，线圈由 5 V 电源经 S9013 单独供电，
+              1N4007 吸收反向电动势。光耦还把检测电路与线圈/触点侧隔开，地线噪声不容易回到高阻的 TRIG / THRES 节点。
+            </p>
+          </div>
+          <div class="callout orange">
+            <p class="callout-title">安全边界</p>
+            <p>
+              这个作品只在 5 V 面包板上用 LED 模拟水泵，<strong>220 V 市电没有进入面包板</strong>。
+              如果要把触点接到真实水泵，需要额外的保险丝、接地、绝缘外壳和漏电保护，不能直接把市电引到面包板或裸露端子上。
+            </p>
+          </div>
+        </section>
+
+        <section id="design">
+          <div class="section-line">
+            <span class="no">03</span>
+            <h2>关键设计</h2>
+            <span class="en">Key Decisions</span>
+          </div>
+
+          <h3>用“双阈值 + 保持”代替单点比较</h3>
+          <p>
+            如果只用一根探针和一个比较器，水面在阈值附近轻微波动就会让继电器反复吸合/释放：触点打火、寿命变短，LED 也会闪。
+            这里的做法是把“启泵”和“停泵”放到两个不同的水位点上：
+            水位低于 B 点时让 2 脚低于 1/3 Vcc（置位，输出高）；水位升到 A 点时让 6 脚高于 2/3 Vcc（复位，输出低）；
+            在 B 与 A 之间，NE555 的 RS 锁存器保持上一次状态。
+          </p>
+
+          <figure class="figure" data-lightbox>
+            <img src="../assets/img/water-level-hysteresis.svg" alt="水位控制器回差逻辑：水位下降到 B 启泵，上升到 A 停泵，B 与 A 之间保持状态" loading="lazy">
+            <figcaption><span class="fig-no">FIG. 02</span><span>回差逻辑：A、B 两根探针的间距就是外部回差区间；NE555 内部窗口由 1/3 Vcc 与 2/3 Vcc 决定。</span></figcaption>
+          </figure>
+
+          <p>
+            回差区间越大，抗抖动能力越强，但水位允许波动的范围也越大；这次按课程任务设置低水位和高水位两个点，
+            并在两个输入节点各加 0.01 µF 电容，滤掉水面波动和探针接触瞬间的毛刺。NE555 的 5 脚再加 100 nF 去耦，
+            电源入口加 220 µF 电解电容，避免继电器吸合瞬间把 5 V 拉低。
+          </p>
+
+          <h3>探针与检测网络</h3>
+          <ul>
+            <li><strong>公共端放底部：</strong>只要水还没干，公共端始终浸在水里；B、A 是否浸水决定对应节点是否被拉到 +5 V。</li>
+            <li><strong>不锈钢探针：</strong>比裸露铜线更耐腐蚀；探针表面积越大，水电阻越小，高水位时 6 脚越容易被拉过 2/3 Vcc。</li>
+            <li><strong>分压与下拉：</strong>TRIG 用 R2 1 MΩ 下拉；THRES 用 R8 10 kΩ 串联 + R3 100 kΩ 下拉。没有水连接时节点被稳定拉到 GND，避免悬空误触发。</li>
+            <li><strong>RC 滤波：</strong>C2 / C3 0.01 µF 与下拉电阻构成低通，抑制水面波动、导线抖动和继电器动作带来的干扰。</li>
+          </ul>
+
+          <h3>器件选型</h3>
+          <div class="spec-table-wrap">
+            <table class="spec">
+              <thead>
+                <tr><th>器件</th><th>选型</th><th>选择理由</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>核心</td><td>NE555DR（DIP-8）</td><td>双比较器 + RS 锁存 + 输出级集成在一颗芯片里；5 V 可工作，资料多、价格低</td></tr>
+                <tr><td>检测网络</td><td>R2 1 MΩ · C2 0.01 µF；R8 10 kΩ · R3 100 kΩ · C3 0.01 µF</td><td>分别给 TRIG / THRES 提供下拉、分压和 RC 滤波；C5 100 nF 给 5 脚去耦</td></tr>
+                <tr><td>继电器模块</td><td>单路光耦隔离，5 V 线圈，10 A / 250 VAC 触点</td><td>光耦隔离 + S9013 驱动 + 1N4007 续流 + 状态 LED；弱电控制强电的天然隔离</td></tr>
+                <tr><td>探针</td><td>不锈钢 · H4 接口</td><td>比铜线耐腐蚀，接触电阻稳定，适合反复插水测试</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="debug">
+          <div class="section-line">
+            <span class="no">04</span>
+            <h2>调试记录</h2>
+            <span class="en">Debug Log</span>
+          </div>
+          <p>
+            纯硬件电路的“排故”很具体：没有日志可打，只能量电压、看状态、改接线。下面四个问题是我在面包板上实际遇到的，
+            也基本覆盖了这个拓扑最容易踩的坑。
+          </p>
+
+          <div class="debug-grid">
+            <article class="debug-card">
+              <div class="dbg-top"><span class="dbg-no">DBG 01</span><span class="dbg-tag">不亮</span></div>
+              <h4>上电后 LED 始终不亮</h4>
+              <p>先量 5 V 与 GND：正常；再量 3 脚：始终低电平。继续查 4 脚 RESET，发现它悬空，芯片一直处于复位状态。</p>
+              <p class="fix">修复：把 4 脚直接接到 +5 V，3 脚恢复输出，继电器动作。</p>
+            </article>
+            <article class="debug-card">
+              <div class="dbg-top"><span class="dbg-no">DBG 02</span><span class="dbg-tag">水满不灭</span></div>
+              <h4>水满后 LED 不熄灭</h4>
+              <p>量 6 脚电压，水位已到 A 点但 6 脚没有超过 2/3 Vcc。原因是探针面积小、水电阻偏大，分压后不够触发阈值。</p>
+              <p class="fix">修复：增大探针接触面积、清洁探针，确认 6 脚能稳定过 2/3 Vcc；必要时调整下拉电阻。</p>
+            </article>
+            <article class="debug-card">
+              <div class="dbg-top"><span class="dbg-no">DBG 03</span><span class="dbg-tag">抖动</span></div>
+              <h4>临界水位继电器反复“哒哒”</h4>
+              <p>水面在低水位附近波动时，单点比较会反复翻转。先确认 2/6 脚没有接反，再检查回差区间是否太小、滤波电容是否漏焊。</p>
+              <p class="fix">修复：保留 A/B 探针间距作为回差；TRIG / THRES 各加 0.01 µF，5 脚加 100 nF，电源加 220 µF；继电器不再连续抖动。</p>
+            </article>
+            <article class="debug-card">
+              <div class="dbg-top"><span class="dbg-no">DBG 04</span><span class="dbg-tag">误触发</span></div>
+              <h4>水面晃动导致状态乱跳</h4>
+              <p>探针引线较长、面包板接触电阻不稳定时，TRIG / THRES 会出现毫秒级毛刺；继电器动作又会反过来拉低电源。</p>
+              <p class="fix">修复：缩短探针引线、增加 0.01 µF 与 220 µF 去耦、所有模块共地后再测试；把探针固定在不易晃动的位置。</p>
+            </article>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">排故顺序</p>
+            <p>
+              先量电源（5 V / GND）→ 再量 NE555 关键脚（4 脚复位、2/6 脚输入、3 脚输出）→ 再量 GPIO_IN1 与继电器模块输入 → 最后看继电器触点和 LED。
+              按这个顺序，基本不会在“到底有没有水”这种问题上绕圈。
+            </p>
+          </div>
+        </section>
+
+        <section id="results">
+          <div class="section-line">
+            <span class="no">05</span>
+            <h2>功能测试</h2>
+            <span class="en">Results</span>
+          </div>
+          <p>
+            面包板实物用三根导线/探针插入盛水容器模拟水位，逐点记录 LED 与继电器状态。测试覆盖“缺水启动、低水位保持、高水位停止、
+            从高水位回落保持、再次低于低水位重新启动”五个状态。
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec">
+              <thead>
+                <tr><th>水位状态</th><th>探针接触</th><th>LED / 继电器</th><th>预期</th><th>结果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>缺水</td><td>仅公共端 C 浸水</td><td>亮 / 吸合</td><td>启动抽水</td><td>合格</td></tr>
+                <tr><td>低水位</td><td>C、B 浸水，A 未触水</td><td>亮 / 保持吸合</td><td>继续抽水</td><td>合格</td></tr>
+                <tr><td>高水位</td><td>C、B、A 全部浸水</td><td>灭 / 释放</td><td>停止抽水</td><td>合格</td></tr>
+                <tr><td>从高水位下降</td><td>仅 C、B 浸水</td><td>保持灭 / 保持释放</td><td>回差保持</td><td>合格</td></tr>
+                <tr><td>再次低于低水位</td><td>仅 C 浸水</td><td>重新亮 / 重新吸合</td><td>重新启动</td><td>合格</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            测试重点不是“能不能亮”，而是<strong>在 B–A 区间内状态是否保持</strong>、以及水面轻微波动时继电器是否还反复动作。
+            回差区间和 RC 滤波都加上之后，临界点的连续抖动消失；这也是这个项目最值得写进简历的一点：
+            不是堆器件，而是用电路本身把“抖动”这个物理问题解决掉。
+          </p>
+
+          <h3>实物状态记录</h3>
+          <p>
+            下面五张照片是同一套面包板在五个水位状态下的实拍。蓝色 LED 是模拟水泵，继电器模块上的红色 LED 是吸合指示；
+            重点看“中间水位”两张：一张是从高水位降下来、一张是从低水位升上去，蓝色 LED 的状态不同——这就是回差。
+          </p>
+          <div class="photo-grid">
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-state-1-low.jpg" alt="面包板水位低于低水位探头：蓝色 LED 亮，继电器吸合" loading="lazy">
+              <figcaption><span class="photo-tag">STATE 01 / 低于低水位</span>蓝色 LED 亮（泵 ON），继电器模块红色指示灯亮。</figcaption>
+            </figure>
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-state-2-mid-falling.jpg" alt="面包板水位在高低水位之间、从高水位下降：蓝色 LED 保持灭" loading="lazy">
+              <figcaption><span class="photo-tag">STATE 02 / 从高水位下降</span>水位在 B–A 之间；蓝色 LED 保持灭（泵 OFF），状态保持。</figcaption>
+            </figure>
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-state-3-mid-rising.jpg" alt="面包板水位在高低水位之间、从低水位上升：蓝色 LED 保持亮" loading="lazy">
+              <figcaption><span class="photo-tag">STATE 03 / 从低水位上升</span>水位仍在 B–A 之间；蓝色 LED 保持亮（泵 ON），状态保持。</figcaption>
+            </figure>
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-state-4-high.jpg" alt="面包板水位高于高水位探头：蓝色 LED 灭，继电器释放" loading="lazy">
+              <figcaption><span class="photo-tag">STATE 04 / 高于高水位</span>蓝色 LED 灭（泵 OFF），继电器释放。</figcaption>
+            </figure>
+            <figure class="photo-card" data-lightbox>
+              <img src="../assets/img/level-state-5-low-again.jpg" alt="面包板水位再次低于低水位探头：蓝色 LED 重新亮" loading="lazy">
+              <figcaption><span class="photo-tag">STATE 05 / 再次低于低水位</span>蓝色 LED 重新亮（泵 ON），进入下一轮循环。</figcaption>
+            </figure>
+          </div>
+
+          <figure class="figure" data-lightbox>
+            <img src="../assets/img/level-board.jpg" alt="NE555 水位控制板成品：NE555、光耦隔离继电器、接线端子与 220uF 电容" loading="lazy">
+            <figcaption><span class="fig-no">FIG. 03</span><span>NE555 水位控制板（成品参考）：NE555 + 光耦隔离继电器 + 接线端子。用于对照面包板接线；本页功能测试来自面包板 5 V 搭建。</span></figcaption>
+          </figure>
+        </section>
+
+        <section id="limitations">
+          <div class="section-line">
+            <span class="no">06</span>
+            <h2>限制与改进</h2>
+            <span class="en">Limitations</span>
+          </div>
+          <p>
+            这个方案成本低、原理清楚，但它的边界也很明确。把这些限制写出来，比假装“完美”更有用：
+          </p>
+          <ul>
+            <li><strong>水质影响灵敏度：</strong>纯净水、去离子水的导电性很差，探针可能无法把节点拉到阈值；实际使用时需要根据水质调整探针面积或下拉电阻。</li>
+            <li><strong>直流激励会极化电极：</strong>长时间通直流会让探针表面产生电化学变化，接触电阻漂移。更稳妥的做法是用交流激励或脉冲检测。</li>
+            <li><strong>阈值不可调：</strong>回差由 A/B 探针的物理位置决定，换水箱就要重新固定探针；要可调，需要加电位器或比较器电路。</li>
+            <li><strong>只验证了 LED 模拟负载：</strong>没有用真实水泵做长时间寿命测试；真实负载需要继电器触点容量、续流、保险丝和外壳的完整验证。</li>
+            <li><strong>没有低电压/掉电保护：</strong>5 V 掉电时继电器会释放，但如果是真实水泵，建议增加欠压锁定和手动旁路。</li>
+          </ul>
+          <div class="callout orange">
+            <p class="callout-title">如果重做一次</p>
+            <p>
+              我会把 DC 检测改成交流激励，减少电极极化；把三探针做成可滑动的支架，方便调回差；在继电器线圈和触点侧分别加测试点，
+              并把 5 V 电源、继电器动作和探针波形同时记到示波器上，用数据而不是“听声音”判断抖动是否消失。
+            </p>
+          </div>
+        </section>
+
+        <section id="qa">
+          <div class="section-line">
+            <span class="no">07</span>
+            <h2>答辩速记</h2>
+            <span class="en">Interview Notes</span>
+          </div>
+          <p>如果面试官只给你三分钟，下面这几个问题最能说明你是否真的理解这个电路。</p>
+          <details class="faq" open>
+            <summary>回差是怎么实现的？</summary>
+            <div class="faq-body">
+              <p>不是靠软件，而是靠 NE555 内部两个比较器和 RS 锁存器：2 脚低于 1/3 Vcc 时置位，3 脚输出高；6 脚高于 2/3 Vcc 时复位，3 脚输出低；两个阈值之间保持原状态。外部再把低水位探针接到 2 脚、高水位探针接到 6 脚，两个水位点之间的间距就是回差区间。</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>为什么不用单片机？</summary>
+            <div class="faq-body">
+              <p>课程任务明确要求“NE555 加分立元件、不得使用单片机”。而且这个项目想练的是模拟阈值、回差、继电器驱动和保护，不是写代码；用纯硬件把状态做稳，反而更能看清“比较器 + 锁存”的本质。</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>继电器为什么不会在临界点抖动？</summary>
+            <div class="faq-body">
+              <p>三层：第一层是 A/B 探针形成的回差，水位在区间内保持状态；第二层是 TRIG / THRES 的 0.01 µF 与下拉电阻做 RC 滤波，滤掉水面波动；第三层是 5 脚 100 nF 和电源 220 µF 去耦，避免继电器吸合瞬间拉低电源造成误翻转。</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>如果水是纯净水，哪里会出问题？</summary>
+            <div class="faq-body">
+              <p>纯净水电阻很大，探针浸水后 6 脚可能仍低于 2/3 Vcc，系统会认为“还没到高水位”而不停泵。解决方向是增大探针面积、减小下拉电阻，或者改用交流激励/电容式检测；这也是这个方案对水质敏感的原因。</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>S9013 和 1N4007 各起什么作用？</summary>
+            <div class="faq-body">
+              <p>它们都在光耦隔离继电器模块内部：光耦输出经 1 kΩ 给 S9013 基极，S9013 饱和后把 5 V 线圈下端拉到地，继电器吸合。1N4007 反并联在线圈两端，断电时给线圈电流提供续流回路，把反向电动势钳住，避免击穿三极管。</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="resources">
+          <div class="section-line">
+            <span class="no">08</span>
+            <h2>资料与链接</h2>
+            <span class="en">Resources</span>
+          </div>
+          <p>
+            面包板状态照片、成品板照片和嘉立创 EDA 原理图都在本页；也可以下载元件清单，或到 GitHub 查看完整页面源码。
+          </p>
+          <div class="download-grid">
+            <a class="download-card" href="../assets/files/data/water-level-bom.csv" download>
+              <span class="dl-k">BOM / CSV</span>
+              <span class="dl-t">水位控制器元件清单</span>
+              <span class="dl-s">位号、参数、数量与作用</span>
+            </a>
+            <a class="download-card" href="../assets/img/level-sensing-schematic.png" download>
+              <span class="dl-k">SCHEMATIC / PNG</span>
+              <span class="dl-t">检测部分原理图</span>
+              <span class="dl-s">嘉立创 EDA 原始图</span>
+            </a>
+            <a class="download-card" href="../assets/img/level-relay-schematic.png" download>
+              <span class="dl-k">SCHEMATIC / PNG</span>
+              <span class="dl-t">继电器模块原理图</span>
+              <span class="dl-s">光耦 + S9013 + 1N4007</span>
+            </a>
+            <a class="download-card" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io/tree/main/water-level-controller" target="_blank" rel="noopener">
+              <span class="dl-k">SOURCE</span>
+              <span class="dl-t">GitHub 页面源码 ↗</span>
+              <span class="dl-s">HTML / 图表 / 资料</span>
+            </a>
+          </div>
+
+          <div class="link-box">
+            <div>
+              <span class="lb-label">RESUME LINK / 简历用链接</span>
+              <a class="lb-url" href="https://yunshengcyc-coder.github.io/water-level-controller/">https://yunshengcyc-coder.github.io/water-level-controller/</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://yunshengcyc-coder.github.io/water-level-controller/">复制链接</button>
+          </div>
+
+          <div class="project-nav">
+            <a href="../index.html">
+              <span class="pn-k">← BACK</span>
+              <span class="pn-t">作品集首页</span>
+            </a>
+            <a class="next" href="../water-temperature-control/index.html">
+              <span class="pn-k">NEXT PROJECT →</span>
+              <span class="pn-t">水温闭环控制系统</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="content-aside" aria-label="本页目录">
+        <p class="eyebrow">On This Page</p>
+        <ul>
+          <li><a href="#overview">01 / 项目概览</a></li>
+          <li><a href="#architecture">02 / 系统方案</a></li>
+          <li><a href="#design">03 / 关键设计</a></li>
+          <li><a href="#debug">04 / 调试记录</a></li>
+          <li><a href="#results">05 / 功能测试</a></li>
+          <li><a href="#limitations">06 / 限制与改进</a></li>
+          <li><a href="#qa">07 / 答辩速记</a></li>
+          <li><a href="#resources">08 / 资料与链接</a></li>
+        </ul>
+        <div class="aside-note">
+          <strong>说明</strong><br>
+          系统图按实物拓扑重绘；原始 EDA 原理图见第 02 节。检测图中 R8/R3 的标注值与实物相反，正文与 BOM 按 R8=10 kΩ、R3=100 kΩ 修正；功能测试为 5 V LED 模拟负载下的记录。
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">陈勇昌<span>.</span></div>
+        <p class="footer-note">
+          海南大学 · 自动化 · 2024 级本科在读。关注硬件、嵌入式控制与设备调试，正在寻找能把手上的理论变成可靠实物的工作机会。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>PROJECTS</h4>
+        <a href="../water-level-controller/index.html">水位控制器</a>
+        <a href="../water-temperature-control/index.html">水温闭环控制系统</a>
+      </div>
+      <div class="footer-col">
+        <h4>LINKS</h4>
+        <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+        <a href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">项目仓库 ↗</a>
+        <a href="../index.html">返回首页</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 陈勇昌 · Portfolio</span>
+      <span>Built as a static site · No trackers</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="返回顶部">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

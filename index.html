@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陈勇昌 · 自动化 / 硬件与嵌入式控制</title>
+  <meta name="description" content="陈勇昌的项目作品集：基于 NE555 的水位控制器与基于 STM32F103 的水温闭环控制系统。独立完成，从方案、电路、代码到实测。">
+  <meta property="og:title" content="陈勇昌 · 硬件与嵌入式控制项目作品集">
+  <meta property="og:description" content="水位控制器（NE555）与水温闭环控制系统（STM32 + 前馈/PID）的完整项目记录。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yunshengcyc-coder.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="陈勇昌的项目作品集，返回首页">
+      <span class="brand-mark" aria-hidden="true">CY</span>
+      <span class="brand-text">
+        <strong>陈勇昌</strong>
+        <span>Hardware &amp; Embedded</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="water-level-controller/index.html">水位控制器</a>
+      <a href="water-temperature-control/index.html">水温控制系统</a>
+      <a class="nav-ext" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow light">Portfolio / 2026 · Hardware &amp; Embedded Control</p>
+          <h1>把控制理论，<br>做成<em>能稳定运行</em>的实物。</h1>
+          <p class="hero-sub">
+            我是陈勇昌，海南大学自动化专业 2024 级本科在读。独立完成 <strong>水位控制器</strong> 与 <strong>STM32 水温闭环控制系统</strong>，
+            从方案、电路、代码到实测，习惯把每一个异常追到根因。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">查看两个项目 <span class="arrow">↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">GitHub 源码 <span class="arrow">↗</span></a>
+          </div>
+          <div class="hero-tags" aria-label="技术关键词">
+            <span class="tag dark">NE555</span>
+            <span class="tag dark">STM32F103C8T6</span>
+            <span class="tag dark">PID + 前馈</span>
+            <span class="tag dark">DS18B20</span>
+            <span class="tag dark">嘉立创 EDA</span>
+            <span class="tag dark">继电器控制</span>
+          </div>
+        </div>
+
+        <aside class="index-card" aria-label="项目索引">
+          <div class="index-head">
+            <span class="eyebrow light">Index / Selected Work</span>
+            <span>2026</span>
+          </div>
+          <div class="index-list">
+            <a class="index-row" href="water-level-controller/index.html">
+              <span class="index-num">01</span>
+              <span>
+                <span class="index-title">水位控制器</span>
+                <span class="index-sub">纯模拟 · NE555 · 三探针回差</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="index-row" href="water-temperature-control/index.html">
+              <span class="index-num">02</span>
+              <span>
+                <span class="index-title">水温闭环控制系统</span>
+                <span class="index-sub">STM32 · 前馈 + PID · 10 s 时间比例</span>
+              </span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="index-foot">
+            <span class="status-dot" aria-hidden="true"></span>
+            独立完成 · 从方案到实测 · 两个项目
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-foot" aria-label="关键数字">
+        <div class="hero-kpi">
+          <strong>02</strong>
+          <span>独立完成项目<br>水位 + 水温</span>
+        </div>
+        <div class="hero-kpi">
+          <strong>0.0625 ℃</strong>
+          <span>DS18B20 12 位分辨率<br>1 L 水温闭环</span>
+        </div>
+        <div class="hero-kpi">
+          <strong>10 s</strong>
+          <span>继电器时间比例窗口<br>1 s 采样 / 1 s 控制</span>
+        </div>
+        <div class="hero-kpi">
+          <strong>100 × 100 mm</strong>
+          <span>双面板 PCB<br>强弱电分离 / 模块化</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Selected Projects</p>
+          <h2>两个项目，<br>两种控制思路。</h2>
+        </div>
+        <p class="lede">
+          一个用纯模拟 / 数字电路把双阈值回差做稳；一个用 MCU 把传感器、PID 和执行器闭成环。
+          共同点是都从原理图走到实物，并把实测数据和问题写清楚。
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <a class="project-card reveal" href="water-level-controller/index.html">
+          <div class="project-cover">
+            <img src="assets/img/cover-water-level.svg" alt="水位控制器：三探针、NE555 与回差控制示意" loading="lazy">
+            <span class="cover-label">PROJECT 01 / ANALOG CONTROL</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline">
+              <span class="project-index">01 / WATER LEVEL</span>
+              <span class="project-year">2026.05–06</span>
+            </div>
+            <h3>水位控制器</h3>
+            <p>
+              基于 NE555 的三探针双阈值控制：缺水自启、满水自停；用回差区间和 RC 滤波解决临界点继电器抖动，全程不使用单片机。
+            </p>
+            <div class="project-stats">
+              <div class="project-stat"><strong>NE555</strong><span>双比较器 + RS 锁存</span></div>
+              <div class="project-stat"><strong>3 探针</strong><span>低 / 高 / 公共端</span></div>
+              <div class="project-stat"><strong>5 V</strong><span>模拟供电 · LED 模拟水泵</span></div>
+            </div>
+            <div class="project-foot">
+              <span class="project-role">独立完成 · 电子技术课程设计</span>
+              <span class="project-go">查看项目 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-card reveal" href="water-temperature-control/index.html">
+          <div class="project-cover">
+            <img src="assets/img/cover-water-temp.svg" alt="水温闭环控制系统：40 到 60 摄氏度阶跃曲线" loading="lazy">
+            <span class="cover-label">PROJECT 02 / EMBEDDED CONTROL</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline">
+              <span class="project-index">02 / WATER TEMPERATURE</span>
+              <span class="project-year">2026.10–11</span>
+            </div>
+            <h3>水温闭环控制系统</h3>
+            <p>
+              基于 STM32F103 的 1 L 水温闭环：DS18B20 采样、前馈 + PID 计算、10 s 时间比例驱动 100 W 加热管，并完成 100×100 mm PCB 与整机实测。
+            </p>
+            <div class="project-stats">
+              <div class="project-stat"><strong>0.0625 ℃</strong><span>DS18B20 12 位分辨率</span></div>
+              <div class="project-stat"><strong>10 s</strong><span>时间比例控制窗口</span></div>
+              <div class="project-stat"><strong>100 × 100</strong><span>mm 双面板 PCB</span></div>
+            </div>
+            <div class="project-foot">
+              <span class="project-role">独立完成 · 电子设计竞赛理论与实践</span>
+              <span class="project-go">查看项目 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2>从原理图到整机联调，<br>能自己走完一遍。</h2>
+        </div>
+        <p class="lede">
+          不是只会调库：能看原理图、选器件、画 PCB、写底层时序、整定参数，也能拿万用表把故障定位到具体网络。
+        </p>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h3>嵌入式与控制</h3>
+          <ul>
+            <li>STM32F103 · Keil · CubeMX</li>
+            <li>C / GPIO / USART / DWT</li>
+            <li>DS18B20 单总线时序</li>
+            <li>PID / 前馈 / 时间比例</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>模拟与执行</h3>
+          <ul>
+            <li>NE555 施密特 / 回差控制</li>
+            <li>继电器驱动 + 续流保护</li>
+            <li>三极管低边开关</li>
+            <li>RC 滤波 / 电源去耦</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>硬件设计</h3>
+          <ul>
+            <li>嘉立创 EDA 原理图</li>
+            <li>双面板布局布线 / 铺铜</li>
+            <li>DRC / Gerber 出图</li>
+            <li>Multisim 电路仿真</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>测试与排故</h3>
+          <ul>
+            <li>万用表 / 稳压电源 / 示波器</li>
+            <li>串口遥测与曲线记录</li>
+            <li>逐模块上电自检</li>
+            <li>故障定位到具体网络</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">How I Work</p>
+          <h2>三个工程习惯。</h2>
+        </div>
+        <p class="lede">
+          这两个项目真正留下来的，不只是原理图和代码，而是一套遇到异常时的处理顺序。
+        </p>
+      </div>
+      <div class="principles reveal">
+        <article class="principle">
+          <span class="num">01 / MEASURE FIRST</span>
+          <h3>先测量，再判断。</h3>
+          <p>上电前先量 5 V / 3.3 V 对地、先量节点电压，再谈代码和算法。很多“玄学”问题，量一下就变成了确定值。</p>
+        </article>
+        <article class="principle">
+          <span class="num">02 / FIND THE ROOT CAUSE</span>
+          <h3>追到根因。</h3>
+          <p>LCD 一排方块不是屏坏，是 GPIOB 时钟没开；继电器关不断不是程序错，是 3.3 V 驱动 5 V 光耦的压差。</p>
+        </article>
+        <article class="principle">
+          <span class="num">03 / WRITE THE LIMITATIONS</span>
+          <h3>把限制写清楚。</h3>
+          <p>0.2 ℃ 的目标没有在 5 分钟窗口内完全达到，就如实写出 1.4 ℃ 的波动和原因，而不是只挑最后 65 秒。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow light">Open the Projects</p>
+          <h2>看完整过程、代码与数据。</h2>
+        </div>
+        <p class="lede">
+          两个项目页面都包含系统图、关键设计、调试记录、实测结果和可下载资料。简历里的项目链接可以直接指向它们。
+        </p>
+      </div>
+      <div class="download-grid reveal">
+        <a class="download-card" href="water-level-controller/index.html" style="background: var(--ink-2); border-color: rgba(244,241,234,.16); color: var(--cream);">
+          <span class="dl-k">PROJECT 01</span>
+          <span class="dl-t">水位控制器</span>
+          <span class="dl-s" style="color:#9fb0ab;">NE555 · 三探针 · 回差控制</span>
+        </a>
+        <a class="download-card" href="water-temperature-control/index.html" style="background: var(--ink-2); border-color: rgba(244,241,234,.16); color: var(--cream);">
+          <span class="dl-k">PROJECT 02</span>
+          <span class="dl-t">水温闭环控制系统</span>
+          <span class="dl-s" style="color:#9fb0ab;">STM32 · 前馈 + PID · 实测曲线</span>
+        </a>
+        <a class="download-card" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener" style="background: var(--ink-2); border-color: rgba(244,241,234,.16); color: var(--cream);">
+          <span class="dl-k">SOURCE</span>
+          <span class="dl-t">GitHub 仓库 ↗</span>
+          <span class="dl-s" style="color:#9fb0ab;">完整源码、数据与页面</span>
+        </a>
+      </div>
+      <p class="eyebrow light" style="margin-top: 28px;">本页链接可直接用于简历 · 图表来自实测数据或按实际接线重绘</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">陈勇昌<span>.</span></div>
+        <p class="footer-note">
+          海南大学 · 自动化 · 2024 级本科在读。关注硬件、嵌入式控制与设备调试，正在寻找能把手上的理论变成可靠实物的工作机会。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>PROJECTS</h4>
+        <a href="water-level-controller/index.html">水位控制器</a>
+        <a href="water-temperature-control/index.html">水温闭环控制系统</a>
+      </div>
+      <div class="footer-col">
+        <h4>LINKS</h4>
+        <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+        <a href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">项目仓库 ↗</a>
+        <a href="index.html">返回首页</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 陈勇昌 · Portfolio</span>
+      <span>Built as a static site · No trackers</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="返回顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

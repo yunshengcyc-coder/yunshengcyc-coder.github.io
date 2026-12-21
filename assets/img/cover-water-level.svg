@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="水位控制器封面">
+<style>
+ text { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #f4f1ea; }
+ .mono { font-family: "Cascadia Mono", Consolas, monospace; letter-spacing: .08em; }
+ .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .16em; fill: #9fb0ab; }
+ .big { font-size: 150px; font-weight: 800; fill: #f4f1ea; opacity: .10; }
+</style>
+<rect width="800" height="460" fill="#14201f"/>
+<line x1="0" y1="0" x2="0" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="50" y1="0" x2="50" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="100" y1="0" x2="100" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="150" y1="0" x2="150" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="200" y1="0" x2="200" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="250" y1="0" x2="250" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="300" y1="0" x2="300" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="350" y1="0" x2="350" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="400" y1="0" x2="400" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="450" y1="0" x2="450" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="500" y1="0" x2="500" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="550" y1="0" x2="550" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="600" y1="0" x2="600" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="650" y1="0" x2="650" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="700" y1="0" x2="700" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="750" y1="0" x2="750" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="800" y1="0" x2="800" y2="460" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="0" x2="800" y2="0" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="50" x2="800" y2="50" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="100" x2="800" y2="100" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="150" x2="800" y2="150" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="200" x2="800" y2="200" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="250" x2="800" y2="250" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="300" x2="800" y2="300" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="350" x2="800" y2="350" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="400" x2="800" y2="400" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<line x1="0" y1="450" x2="800" y2="450" stroke="#3a4b47" stroke-width="1" opacity="0.35"/>
+<text x="46" y="58" class="eyebrow">PROJECT 01 / ANALOG CONTROL</text>
+<text x="740" y="190" class="big" text-anchor="end">01</text>
+<rect x="78" y="118" width="230" height="282" rx="18" fill="none" stroke="#f4f1ea" stroke-width="2.5"/>
+<path d="M 92 265 C 130 250, 165 280, 205 265 S 270 250, 300 265 L 300 386 L 92 386 Z" fill="#2f9c87" opacity="0.28"/>
+<path d="M 92 265 C 130 250, 165 280, 205 265 S 270 250, 300 265" fill="none" stroke="#2f9c87" stroke-width="3"/>
+<line x1="60" y1="190" x2="330" y2="190" stroke="#d9623b" stroke-width="3.5"/>
+<circle cx="330" cy="190" r="7" fill="#d9623b"/>
+<text x="344" y="195" class="mono" font-size="15" fill="#d9623b">A</text>
+<line x1="60" y1="260" x2="330" y2="260" stroke="#d9623b" stroke-width="3.5"/>
+<circle cx="330" cy="260" r="7" fill="#d9623b"/>
+<text x="344" y="265" class="mono" font-size="15" fill="#d9623b">B</text>
+<line x1="60" y1="340" x2="330" y2="340" stroke="#2f9c87" stroke-width="3.5"/>
+<circle cx="330" cy="340" r="7" fill="#2f9c87"/>
+<text x="344" y="345" class="mono" font-size="15" fill="#2f9c87">C</text>
+<path d="M 410 200 L 520 200 L 520 300 L 650 300 L 650 170 L 760 170" fill="none" stroke="#d9623b" stroke-width="4" stroke-linejoin="round"/>
+<line x1="410" y1="200" x2="760" y2="200" stroke="#2f9c87" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.75"/>
+<line x1="410" y1="300" x2="760" y2="300" stroke="#2f9c87" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.75"/>
+<text x="410" y="182" class="mono" font-size="12" fill="#9fb0ab">HIGH</text>
+<text x="410" y="324" class="mono" font-size="12" fill="#9fb0ab">LOW</text>
+<text x="46" y="430" class="mono" font-size="12" fill="#9fb0ab">NE555 · HYSTERESIS · RELAY</text>
+</svg>
