@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -131,14 +131,28 @@
         </p>
 
         <h3>前馈</h3>
-        <p>
-          1 L 水 + 100 W 加热管可以近似成一阶热模型：<span class="mono">C·dT/dt = d·P_max − U·A·(T − T_amb)</span>。
-          稳态时 dT/dt = 0，解出维持设定温度所需的占空比：
-        </p>
-        <div class="formula">
-          d_ff = U·A × (T_set − T_amb) / P_max<br>
-          <span class="dim">取 U·A = 0.9 W/K，P_max = 100 W，T_amb = 25 ℃，T_set = 60 ℃：</span><br>
-          d_ff = 0.9 × (60 − 25) / 100 = <span class="hl">0.315</span> → 31.5%
+        <p>1 L 水 + 100 W 加热管可以近似成一阶热模型：</p>
+        <div class="equation" role="math" aria-label="C 乘 dT 除以 dt 等于 d 乘 P_max 减去 U 乘 A 乘 T 减 T_amb">
+          <div class="line">
+            <i>C</i>
+            <span class="frac"><span class="num"><i>dT</i></span><span class="den"><i>dt</i></span></span>
+            = <i>d</i> · <i>P</i><sub>max</sub> − <i>U</i> · <i>A</i> · (<i>T</i> − <i>T</i><sub>amb</sub>)
+          </div>
+        </div>
+        <p>稳态时温度不变、导数为 0，解出维持设定温度所需的占空比：</p>
+        <div class="equation" role="math" aria-label="d_ff 等于 U 乘 A 乘 T_set 减 T_amb 除以 P_max">
+          <div class="line">
+            <i>d</i><sub>ff</sub> =
+            <span class="frac">
+              <span class="num"><i>U</i> · <i>A</i> · (<i>T</i><sub>set</sub> − <i>T</i><sub>amb</sub>)</span>
+              <span class="den"><i>P</i><sub>max</sub></span>
+            </span>
+          </div>
+          <div class="line">
+            = <span class="frac"><span class="num">0.9 × (60 − 25)</span><span class="den">100</span></span>
+            = <strong>0.315 = 31.5%</strong>
+          </div>
+          <div class="where">取 U·A = 0.9 W/K，P<sub>max</sub> = 100 W，T<sub>amb</sub> = 25 ℃，T<sub>set</sub> = 60 ℃</div>
         </div>
         <p>
           没有前馈时，PID 的积分项要一点点“试”出这个 31.5%，升温阶段容易积分饱和、接近设定值时冲过头。
@@ -146,10 +160,12 @@
         </p>
 
         <h3>PID 与抗积分饱和</h3>
-        <div class="formula">
-          u(t) = d_ff + Kp·e + Ki·∫e dt + Kd·de/dt<br>
-          <span class="dim">Kp = 0.35 · Ki = 0.0006 · Kd = 2.0 · dt = 1 s · 输出限幅 0～1</span><br>
-          <span class="dim">当输出达到 0 或 1 时冻结积分累加，退出饱和后再恢复积分。</span>
+        <div class="equation" role="math" aria-label="u(t) 等于 d_ff 加 K_p 乘 e 加 K_i 乘 e 的积分 加 K_d 乘 de 除以 dt">
+          <div class="line">
+            <i>u</i>(<i>t</i>) = <i>d</i><sub>ff</sub> + <i>K</i><sub>p</sub><i>e</i> + <i>K</i><sub>i</sub> ∫ <i>e</i> d<i>t</i> + <i>K</i><sub>d</sub>
+            <span class="frac"><span class="num"><i>de</i></span><span class="den"><i>dt</i></span></span>
+          </div>
+          <div class="where">K<sub>p</sub> = 0.35 · K<sub>i</sub> = 0.0006 · K<sub>d</sub> = 2.0 · dt = 1 s · 输出限幅 0～1；输出达到 0 或 1 时冻结积分累加，退出饱和后再恢复积分。</div>
         </div>
         <p>
           升温阶段误差很大，如果积分一直累加，即使温度已经接近 60 ℃，积分项仍然会把输出顶在 100%，造成明显超调。
