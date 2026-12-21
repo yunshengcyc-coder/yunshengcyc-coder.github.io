@@ -171,9 +171,45 @@ table.data.compact { font-size: 12.5px; }
 .note p { margin: 0; font-size: 14px !important; line-height: 1.75 !important; }
 .note strong { display: block; margin-bottom: 3px; font-size: 13px; color: var(--ink); }
 
-.formula { margin: 16px 0; padding: 14px 16px; background: var(--code-bg); border-left: 3px solid var(--accent); font-family: var(--mono); font-size: 13px; line-height: 1.75; color: #2c2c2a; overflow-x: auto; }
-.formula .dim { color: var(--muted); }
-.formula .hl { color: var(--red); }
+.equation {
+  margin: 16px 0;
+  padding: 4px 2px 4px 4px;
+  overflow-x: auto;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 2.45;
+  color: var(--ink);
+}
+.equation .line { display: block; white-space: nowrap; }
+.equation .line + .line { margin-top: 2px; }
+.equation i { font-style: italic; }
+.equation sub {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: -0.2em;
+  margin-left: 0.04em;
+  letter-spacing: 0.03em;
+}
+.equation .where {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.22em;
+  text-align: center;
+  line-height: 1.12;
+}
+.frac .num { padding: 0 0.24em 0.16em; border-bottom: 1px solid currentColor; }
+.frac .den { padding: 0.16em 0.24em 0; }
 
 /* Code */
 .code-block { margin: 18px 0; border: 1px solid var(--line); background: var(--code-bg); overflow: hidden; }
