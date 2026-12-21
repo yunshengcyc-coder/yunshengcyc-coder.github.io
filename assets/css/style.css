@@ -246,7 +246,7 @@ button { font: inherit; }
 }
 .hero h1 {
   margin: 18px 0 22px;
-  font-size: clamp(38px, 5.2vw, 60px);
+  font-size: clamp(30px, 5.2vw, 60px);
   line-height: 1.04;
   letter-spacing: -0.045em;
   font-weight: 800;
@@ -1416,7 +1416,7 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
   .brand-text span { display: none; }
   .site-nav a { padding: 7px 9px; font-size: 12px; }
   .site-nav .nav-ext { display: none; }
-  .hero h1 { font-size: clamp(38px, 11vw, 54px); }
+  .hero h1 { font-size: clamp(28px, 7.8vw, 54px); }
   .hero-sub { font-size: 15.5px; }
   .hero-actions .btn { flex: 1; }
   .hero-foot { grid-template-columns: 1fr 1fr; }
