@@ -20,7 +20,6 @@
     <a class="wordmark" href="../index.html">陈勇昌<small>自动化 · 硬件项目</small></a>
     <nav class="site-nav" aria-label="导航">
       <a href="../index.html#projects">项目</a>
-      <a href="../index.html#about">关于</a>
       <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -38,9 +37,8 @@
         </p>
         <dl class="meta">
           <div><dt>时间</dt><dd>2026.10–2026.11</dd></div>
-          <div><dt>角色</dt><dd>独立完成</dd></div>
-          <div><dt>课程</dt><dd>电子设计竞赛理论与实践</dd></div>
           <div><dt>硬件</dt><dd>STM32F103C8T6 · DS18B20 · 100 W 加热管</dd></div>
+          <div><dt>内容</dt><dd>固件 / 控制板 / 实测数据</dd></div>
         </dl>
       </div>
     </div>
@@ -65,8 +63,8 @@
           控制板是 100×100 mm 双面板，强弱电分离，220 V 不进入 PCB 弱电区。
         </p>
         <p>
-          最终能完成 40–90 ℃ 设定、显示、按键、串口输出和闭环控制。基本要求（≤1 ℃）满足；
-          发挥部分（≤0.2 ℃）没有在 5 min 窗口内完全达到，具体数据和原因见“测试”一节。
+          最终能完成 40–90 ℃ 设定、显示、按键、串口输出和闭环控制。≤1 ℃ 的要求满足；
+          ≤0.2 ℃ 的目标没有在 5 min 窗口内完全达到，具体数据和原因见“测试”一节。
         </p>
       </section>
 
@@ -77,11 +75,6 @@
           执行（继电器 + 220 V / 100 W 加热管）。主控与弱电接口在一块 100×100 mm 底板上，
           220 V 强电只在继电器模块的接线端子上出现。
         </p>
-
-        <figure class="figure" data-lightbox>
-          <img src="../assets/img/water-temp-architecture.svg" alt="水温闭环系统架构图：DS18B20、按键、电源、STM32F103C8T6、LCD1602、TM1637、继电器、加热管和串口" width="1240" height="700">
-          <figcaption><span class="fig-label">图 2</span>系统架构与接口分配。虚线框为 PCB 弱电区，220 V 加热回路不进入 PCB。</figcaption>
-        </figure>
 
         <h3>引脚分配</h3>
         <div class="table-wrap">
@@ -136,11 +129,6 @@
           控制量由两部分叠加：<strong>前馈</strong>先把维持当前温度所需的稳态功率给出来，<strong>PID</strong> 再修正残差和动态过程。
           输出是 0–100% 的占空比，在 10 s 窗口里换算成继电器导通时间，用开关器件等效连续调功。
         </p>
-
-        <figure class="figure" data-lightbox>
-          <img src="../assets/img/water-temp-control-loop.svg" alt="水温控制环路：设定值、前馈加 PID、占空比、10 秒时间比例、继电器、加热管、1 L 水与 DS18B20 反馈" width="1200" height="710">
-          <figcaption><span class="fig-label">图 3</span>控制环路：前馈给稳态工作点，PID 修正误差；10 s 时间比例把占空比变成继电器导通时间。</figcaption>
-        </figure>
 
         <h3>前馈</h3>
         <p>
@@ -213,8 +201,8 @@ on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
         </p>
 
         <figure class="figure" data-lightbox>
-          <img src="../assets/img/water-temp-test-curve.svg" alt="40 到 60 摄氏度阶跃实测曲线：40 摄氏度段峰值 40.6 摄氏度，60 摄氏度段峰值 60.7 摄氏度，末段 59.3 到 59.5 摄氏度" width="1200" height="700">
-          <figcaption><span class="fig-label">图 4</span>40 → 60 ℃ 阶跃实测。红色阴影为判无效的数据区间；603–1200 s 因探头误触加热管，598 s 数据被剔除。</figcaption>
+          <img src="../assets/img/water-temp-test-curve.svg" alt="40 到 60 摄氏度阶跃实测曲线：40 摄氏度段峰值 40.6 摄氏度，60 摄氏度段峰值 60.7 摄氏度，末段 59.3 到 59.5 摄氏度" width="1120" height="620">
+          <figcaption><span class="fig-label">图 2</span>40 → 60 ℃ 阶跃实测。灰色阴影为判无效的数据区间；603–1200 s 因探头误触加热管，598 s 数据被剔除。</figcaption>
         </figure>
 
         <div class="table-wrap">
@@ -228,14 +216,14 @@ on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
                 <td>40.6 ℃ / +0.6 ℃</td>
                 <td>40.1–40.6 ℃（0.5 ℃ 峰峰值）</td>
                 <td>40.44 ℃ / +0.44 ℃</td>
-                <td>基本要求 ≤1 ℃ 满足</td>
+                <td>≤1 ℃ 满足</td>
               </tr>
               <tr>
                 <td>60 ℃ 段</td>
                 <td>60.7 ℃ / +0.7 ℃</td>
                 <td>59.3–60.7 ℃（1.4 ℃ 峰峰值）</td>
                 <td>59.4 ℃ / −0.6 ℃（末段 65 s）</td>
-                <td>基本要求 ≤1 ℃ 满足；0.2 ℃ 目标未完全达到</td>
+                <td>≤1 ℃ 满足；0.2 ℃ 目标未完全达到</td>
               </tr>
             </tbody>
           </table>
@@ -244,7 +232,7 @@ on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
         <div class="note warn">
           <strong>关于 0.2 ℃</strong>
           <p>
-            任务书的发挥指标是“稳定后 5 min 内最大偏差 ≤0.2 ℃”。实测 60 ℃ 段最后 5 min 在 59.3–60.7 ℃ 之间，
+            更严的 0.2 ℃ 指标是“稳定后 5 min 内最大偏差 ≤0.2 ℃”。实测 60 ℃ 段最后 5 min 在 59.3–60.7 ℃ 之间，
             峰峰值 1.4 ℃；最后 65 s 才收窄到 59.3–59.5 ℃（0.2 ℃ 峰峰值），末段偏差约 −0.6 ℃。
             所以这个页面把 5 min 窗口的 1.4 ℃ 写出来，0.2 ℃ 只对应末段 65 s。
           </p>
@@ -299,7 +287,7 @@ on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
         </p>
         <figure class="figure" data-lightbox>
           <img src="../assets/img/keil-simulation.png" alt="Keil uVision5 逻辑分析仪中的 g_plot_T 与 g_plot_Set 曲线以及串口输出" width="1920" height="1080">
-          <figcaption><span class="fig-label">图 5</span>Keil 仿真截图：Logic Analyzer 观察温度与设定值，UART #1 打印 t / T / Set / duty。</figcaption>
+          <figcaption><span class="fig-label">图 3</span>Keil 仿真截图：Logic Analyzer 观察温度与设定值，UART #1 打印 t / T / Set / duty。</figcaption>
         </figure>
         <div class="table-wrap">
           <table class="data compact">
@@ -359,7 +347,7 @@ on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
           <li><strong>0.2 ℃ 指标没有在 5 min 窗口内完全达到：</strong>实测 60 ℃ 段 5 min 峰峰值 1.4 ℃，末段 65 s 才收窄到 0.2 ℃。</li>
           <li><strong>无搅拌：</strong>加热管附近水温高、水体边缘低，DS18B20 单点读数不能代表整体平均温度；需要加小水泵循环或磁力搅拌。</li>
           <li><strong>继电器寿命与噪声：</strong>10 s 窗口意味着每小时约 360 次动作；长时间运行应改用固态继电器或过零触发可控硅。</li>
-          <li><strong>安全防护：</strong>220 V 加热管没有防干烧、超温熔断和外壳；当前是课程实验平台，必须在有人值守、带漏电保护的条件下使用。</li>
+          <li><strong>安全防护：</strong>220 V 加热管没有防干烧、超温熔断和外壳；当前是实验平台，必须在有人值守、带漏电保护的条件下使用。</li>
           <li><strong>参数依赖对象：</strong>前馈的 U·A 和热容 C 是针对 1 L 水 + 100 W 整定的；换水量、容器或环境温度后需要重新整定。</li>
         </ul>
       </section>

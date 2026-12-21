@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -20,7 +20,6 @@
     <a class="wordmark" href="../index.html">陈勇昌<small>自动化 · 硬件项目</small></a>
     <nav class="site-nav" aria-label="导航">
       <a href="../index.html#projects">项目</a>
-      <a href="../index.html#about">关于</a>
       <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -38,9 +37,8 @@
         </p>
         <dl class="meta">
           <div><dt>时间</dt><dd>2026.05–2026.06</dd></div>
-          <div><dt>角色</dt><dd>独立完成</dd></div>
-          <div><dt>课程</dt><dd>电子技术课程设计</dd></div>
           <div><dt>硬件</dt><dd>NE555DR · 5 V · 光耦隔离继电器</dd></div>
+          <div><dt>内容</dt><dd>原理图 / 面包板 / 功能测试</dd></div>
         </dl>
       </div>
     </div>
@@ -60,13 +58,13 @@
           继电器模块负责驱动负载。没有单片机，也没有程序。
         </p>
         <p>
-          课程任务要求用 NE555 和分立元件实现，不能使用单片机：水池低于低水位时点亮 LED 模拟水泵启动，
+          设计要求用 NE555 和分立元件实现，不能使用单片机：水池低于低水位时点亮 LED 模拟水泵启动，
           到达高水位时熄灭 LED 模拟水泵停止；两个设定点之间要有滞回，避免继电器在临界水位反复吸合。
           我选了三探针方案，高、低水位分别接 NE555 的 2 脚和 6 脚，公共端接 +5 V。
         </p>
         <p>
-          从原理图、面包板搭建到故障排查都是自己做的。最终实物能完成“缺水亮灯 → 低水位保持 → 满水灭灯 →
-          水位回落保持 → 再次低于低水位重新亮灯”的完整循环，并在五个水位状态下拍了照片。
+          过程包括原理图、面包板搭建、故障排查和五个水位状态的记录。最终实物能完成
+          “缺水亮灯 → 低水位保持 → 满水灭灯 → 水位回落保持 → 再次低于低水位重新亮灯”的完整循环。
         </p>
       </section>
 
@@ -76,11 +74,6 @@
           信号链只有一条：<strong>水位变化 → 探针通断 → NE555 比较器翻转 → 光耦隔离继电器模块 → LED 模拟水泵</strong>。
           公共端在底部，始终接 +5 V；低水位探针接 2 脚 TRIG，高水位探针经 10 kΩ 接 6 脚 THRES。
         </p>
-
-        <figure class="figure" data-lightbox>
-          <img src="../assets/img/water-level-block.svg" alt="水位控制器信号链：三探针、NE555 检测、光耦隔离、S9013、5 V 继电器和 LED" width="1280" height="620">
-          <figcaption><span class="fig-label">图 2</span>系统信号链。NE555 只负责判断水位状态，继电器模块负责隔离和驱动负载。</figcaption>
-        </figure>
 
         <h3>三探针与阈值网络</h3>
         <p>
@@ -108,11 +101,11 @@
         <div class="photo-grid two">
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-sensing-schematic.png" alt="NE555 检测部分原理图：H4 三探针、NE555DR、R2 1M、高水位分压网络、C2/C3 0.01uF、C5 100nF" width="567" height="377">
-            <figcaption><span class="fig-label">图 3</span>检测部分原理图（嘉立创 EDA）：NE555DR、三探针接口 H4、RC 网络和输出 GPIO_IN1。</figcaption>
+            <figcaption><span class="fig-label">图 2</span>检测部分原理图（嘉立创 EDA）：NE555DR、三探针接口 H4、RC 网络和输出 GPIO_IN1。</figcaption>
           </figure>
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-relay-schematic.png" alt="单路光耦隔离继电器模块原理图：光耦、S9013、1N4007、5V 继电器和状态 LED" width="696" height="345">
-            <figcaption><span class="fig-label">图 4</span>单路光耦隔离继电器模块：光耦输入 → S9013 → 5 V 线圈 → 触点输出。</figcaption>
+            <figcaption><span class="fig-label">图 3</span>单路光耦隔离继电器模块：光耦输入 → S9013 → 5 V 线圈 → 触点输出。</figcaption>
           </figure>
         </div>
 
@@ -141,10 +134,21 @@
           水位升到 A 点时，6 脚高于 2/3 Vcc，输出低；在 B 与 A 之间，NE555 的 RS 锁存器保持上一次状态。
         </p>
 
-        <figure class="figure" data-lightbox>
-          <img src="../assets/img/water-level-hysteresis.svg" alt="回差逻辑：水位下降到 B 启泵，上升到 A 停泵，B 与 A 之间保持状态" width="1120" height="520">
-          <figcaption><span class="fig-label">图 5</span>回差逻辑。A、B 两根探针的间距就是外部回差区间；NE555 内部窗口由 1/3 Vcc 与 2/3 Vcc 决定。</figcaption>
-        </figure>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead>
+              <tr><th>水位</th><th>2 脚 TRIG</th><th>6 脚 THRES</th><th>3 脚 / 继电器</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>低于 B</td><td>低</td><td>低</td><td>高 / 吸合</td></tr>
+              <tr><td>从低水位升到 B–A</td><td>高</td><td>低</td><td>保持高 / 保持吸合</td></tr>
+              <tr><td>到 A</td><td>高</td><td>高</td><td>低 / 释放</td></tr>
+              <tr><td>从高水位降到 B–A</td><td>高</td><td>低</td><td>保持低 / 保持释放</td></tr>
+              <tr><td>再次低于 B</td><td>低</td><td>低</td><td>重新变高 / 重新吸合</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A、B 两根探针的间距就是外部回差区间；NE555 内部窗口由 1/3 Vcc 与 2/3 Vcc 决定。</p>
 
         <p>
           回差区间越大，抗抖动能力越强，但水位允许波动的范围也越大。两个输入节点各加 0.01 µF 电容，
@@ -184,23 +188,23 @@
         <div class="photo-grid">
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-state-1-low.jpg" alt="水位低于低水位：蓝色 LED 亮，继电器吸合" width="792" height="594">
-            <figcaption><span class="fig-label">图 6</span>低于低水位：蓝色 LED 亮，继电器吸合。</figcaption>
+            <figcaption><span class="fig-label">图 4</span>低于低水位：蓝色 LED 亮，继电器吸合。</figcaption>
           </figure>
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-state-2-mid-falling.jpg" alt="水位在 B–A 之间、从高水位下降：蓝色 LED 保持灭" width="768" height="576">
-            <figcaption><span class="fig-label">图 7</span>B–A 之间，从高水位下降：蓝色 LED 保持灭。</figcaption>
+            <figcaption><span class="fig-label">图 5</span>B–A 之间，从高水位下降：蓝色 LED 保持灭。</figcaption>
           </figure>
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-state-3-mid-rising.jpg" alt="水位在 B–A 之间、从低水位上升：蓝色 LED 保持亮" width="790" height="592">
-            <figcaption><span class="fig-label">图 8</span>B–A 之间，从低水位上升：蓝色 LED 保持亮。</figcaption>
+            <figcaption><span class="fig-label">图 6</span>B–A 之间，从低水位上升：蓝色 LED 保持亮。</figcaption>
           </figure>
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-state-4-high.jpg" alt="水位高于高水位：蓝色 LED 灭，继电器释放" width="774" height="580">
-            <figcaption><span class="fig-label">图 9</span>高于高水位：蓝色 LED 灭，继电器释放。</figcaption>
+            <figcaption><span class="fig-label">图 7</span>高于高水位：蓝色 LED 灭，继电器释放。</figcaption>
           </figure>
           <figure class="figure" data-lightbox>
             <img src="../assets/img/level-state-5-low-again.jpg" alt="水位再次低于低水位：蓝色 LED 重新亮" width="790" height="592">
-            <figcaption><span class="fig-label">图 10</span>再次低于低水位：蓝色 LED 重新亮。</figcaption>
+            <figcaption><span class="fig-label">图 8</span>再次低于低水位：蓝色 LED 重新亮。</figcaption>
           </figure>
         </div>
       </section>
