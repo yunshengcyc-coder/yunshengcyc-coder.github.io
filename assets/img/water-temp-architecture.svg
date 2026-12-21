@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" role="img" aria-label="水温控制系统架构图">
 <style>
-  text { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #14201f; }
+  text { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #1a1a1a; }
   .mono { font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace; letter-spacing: .04em; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; fill: #65716c; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; fill: #666661; }
   .h1 { font-size: 26px; font-weight: 700; }
   .h2 { font-size: 18px; font-weight: 700; }
   .body { font-size: 14px; }
-  .small { font-size: 12px; fill: #65716c; }
-  .tiny { font-size: 11px; fill: #65716c; }
+  .small { font-size: 12px; fill: #666661; }
+  .tiny { font-size: 11px; fill: #666661; }
   .white { fill: #ffffff !important; }
-  .teal { fill: #0e6b5c; }
-  .orange { fill: #d9623b; }
-  .blue { fill: #2c5f8a; }
-  .muted { fill: #65716c; }
+  .teal { fill: #1b5e7a; }
+  .orange { fill: #b23a1e; }
+  .blue { fill: #1b5e7a; }
+  .muted { fill: #666661; }
 </style>
 <defs>
-  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#14201f"/></marker>
-  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0e6b5c"/></marker>
-  <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d9623b"/></marker>
-  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2c5f8a"/></marker>
-  <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#65716c"/></marker>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a1a"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1b5e7a"/></marker>
+  <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b23a1e"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1b5e7a"/></marker>
+  <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666661"/></marker>
 </defs>
-<rect width="1240" height="700" fill="#fbfaf6"/>
-<text x="54" y="44" class="eyebrow" text-anchor="start">SYSTEM ARCHITECTURE / 水温闭环控制系统</text>
+<rect width="1240" height="700" fill="#ffffff"/>
+<text x="54" y="44" class="eyebrow" text-anchor="start">水温闭环控制系统</text>
 <text x="1226" y="44" class="eyebrow" text-anchor="end">STM32F103C8T6 · 1 L 水 · 100 W 加热</text>
-<line x1="54" y1="60" x2="1226" y2="60" stroke="#cfc8ba" stroke-width="1.2" />
-<rect x="330" y="100" width="610" height="430" rx="18" fill="#ffffff" stroke="#0e6b5c" stroke-width="1.8" stroke-dasharray="8 6"/>
-<text x="348" y="126" class="small" text-anchor="start" fill="#0e6b5c">PCB 弱电区 / 100 × 100 mm 双面板</text>
-<text x="922" y="126" class="small" text-anchor="end" fill="#d9623b">220 V 不进入 PCB</text>
-<rect x="430" y="210" width="410" height="260" rx="18" fill="#e3efeb" stroke="#0e6b5c" stroke-width="2" />
-<text x="455" y="250" class="h1" text-anchor="start" font-size="25" fill="#0e6b5c">STM32F103C8T6</text>
+<line x1="54" y1="60" x2="1226" y2="60" stroke="#d9d9d4" stroke-width="1.2" />
+<rect x="330" y="100" width="610" height="430" rx="18" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.8" stroke-dasharray="8 6"/>
+<text x="348" y="126" class="small" text-anchor="start" fill="#1b5e7a">PCB 弱电区 / 100 × 100 mm 双面板</text>
+<text x="922" y="126" class="small" text-anchor="end" fill="#b23a1e">220 V 不进入 PCB</text>
+<rect x="430" y="210" width="410" height="260" rx="18" fill="#e8f0f3" stroke="#1b5e7a" stroke-width="2" />
+<text x="455" y="250" class="h1" text-anchor="start" font-size="25" fill="#1b5e7a">STM32F103C8T6</text>
 <text x="455" y="276" class="small" text-anchor="start">Cortex-M3 · 72 MHz · 64 KB Flash</text>
 <text x="455" y="318" class="small" text-anchor="start" font-weight="700">采样</text>
 <text x="535" y="318" class="small" text-anchor="start">DS18B20 · 1 s</text>
@@ -39,49 +39,49 @@
 <text x="535" y="390" class="small" text-anchor="start">10 s 时间比例 · 0–100%</text>
 <text x="455" y="426" class="small" text-anchor="start" font-weight="700">遥测</text>
 <text x="535" y="426" class="small" text-anchor="start">USART1 · 115200-8-N-1</text>
-<rect x="60" y="120" width="150" height="90" rx="14" fill="#e2ebf3" stroke="#2c5f8a" stroke-width="1.5" />
-<text x="135" y="152" class="h2" text-anchor="middle" font-size="17" fill="#2c5f8a">DS18B20</text>
+<rect x="60" y="120" width="150" height="90" rx="14" fill="#e8f0f3" stroke="#1b5e7a" stroke-width="1.5" />
+<text x="135" y="152" class="h2" text-anchor="middle" font-size="17" fill="#1b5e7a">DS18B20</text>
 <text x="135" y="176" class="tiny" text-anchor="middle">防水探头 · 12 bit</text>
 <text x="135" y="194" class="tiny" text-anchor="middle">PA0 · 4.7 kΩ 上拉</text>
-<rect x="60" y="270" width="150" height="90" rx="14" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5" />
+<rect x="60" y="270" width="150" height="90" rx="14" fill="#ffffff" stroke="#d9d9d4" stroke-width="1.5" />
 <text x="135" y="302" class="h2" text-anchor="middle" font-size="17">3 × 按键</text>
 <text x="135" y="326" class="tiny" text-anchor="middle">温度 + / − / 确认</text>
 <text x="135" y="344" class="tiny" text-anchor="middle">PA2 / PA3 / PA4</text>
-<rect x="60" y="420" width="150" height="90" rx="14" fill="#f8e5dd" stroke="#d9623b" stroke-width="1.5" />
-<text x="135" y="452" class="h2" text-anchor="middle" font-size="17" fill="#d9623b">5 V / 3.3 V</text>
+<rect x="60" y="420" width="150" height="90" rx="14" fill="#f7ebe7" stroke="#b23a1e" stroke-width="1.5" />
+<text x="135" y="452" class="h2" text-anchor="middle" font-size="17" fill="#b23a1e">5 V / 3.3 V</text>
 <text x="135" y="476" class="tiny" text-anchor="middle">DC005 输入</text>
 <text x="135" y="494" class="tiny" text-anchor="middle">板载 3.3 V 稳压</text>
-<path d="M 210 165 L 330 165 L 330 210" fill="none" stroke="#2c5f8a" stroke-width="2.2" marker-end="url(#arrow-blue)" />
-<text x="230" y="154" class="small" text-anchor="start" fill="#2c5f8a">温度 · PA0</text>
-<path d="M 210 315 L 430 315" fill="none" stroke="#65716c" stroke-width="2.2" marker-end="url(#arrow-gray)" />
+<path d="M 210 165 L 330 165 L 330 210" fill="none" stroke="#1b5e7a" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+<text x="230" y="154" class="small" text-anchor="start" fill="#1b5e7a">温度 · PA0</text>
+<path d="M 210 315 L 430 315" fill="none" stroke="#666661" stroke-width="2.2" marker-end="url(#arrow-gray)" />
 <text x="250" y="304" class="small" text-anchor="start">设定值</text>
-<path d="M 210 465 L 430 465" fill="none" stroke="#d9623b" stroke-width="2.2" marker-end="url(#arrow-orange)" />
-<text x="250" y="454" class="small" text-anchor="start" fill="#d9623b">供电</text>
-<rect x="970" y="120" width="220" height="80" rx="14" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5" />
+<path d="M 210 465 L 430 465" fill="none" stroke="#b23a1e" stroke-width="2.2" marker-end="url(#arrow-orange)" />
+<text x="250" y="454" class="small" text-anchor="start" fill="#b23a1e">供电</text>
+<rect x="970" y="120" width="220" height="80" rx="14" fill="#ffffff" stroke="#d9d9d4" stroke-width="1.5" />
 <text x="1080" y="152" class="h2" text-anchor="middle" font-size="17">LCD1602</text>
 <text x="1080" y="176" class="tiny" text-anchor="middle">实测 / 设定温度 · 4-bit</text>
 <text x="1080" y="194" class="tiny" text-anchor="middle">PB11/PB10 · PB0/PB1 · PA6/PA7</text>
-<path d="M 840 270 L 900 270 L 900 160 L 970 160" fill="none" stroke="#65716c" stroke-width="2.2" marker-end="url(#arrow-gray)" />
-<rect x="970" y="225" width="220" height="70" rx="14" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5" />
+<path d="M 840 270 L 900 270 L 900 160 L 970 160" fill="none" stroke="#666661" stroke-width="2.2" marker-end="url(#arrow-gray)" />
+<rect x="970" y="225" width="220" height="70" rx="14" fill="#ffffff" stroke="#d9d9d4" stroke-width="1.5" />
 <text x="1080" y="254" class="h2" text-anchor="middle" font-size="17">TM1637 数码管</text>
 <text x="1080" y="276" class="tiny" text-anchor="middle">实时温度 · 1 位小数</text>
 <text x="1080" y="294" class="tiny" text-anchor="middle">PB6 CLK / PB7 DIO</text>
-<path d="M 840 330 L 940 330 L 940 270 L 970 270" fill="none" stroke="#65716c" stroke-width="2.2" marker-end="url(#arrow-gray)" />
-<rect x="970" y="330" width="220" height="70" rx="14" fill="#f8e5dd" stroke="#d9623b" stroke-width="1.5" />
-<text x="1080" y="360" class="h2" text-anchor="middle" font-size="17" fill="#d9623b">继电器 5 V · H 档</text>
+<path d="M 840 330 L 940 330 L 940 270 L 970 270" fill="none" stroke="#666661" stroke-width="2.2" marker-end="url(#arrow-gray)" />
+<rect x="970" y="330" width="220" height="70" rx="14" fill="#f7ebe7" stroke="#b23a1e" stroke-width="1.5" />
+<text x="1080" y="360" class="h2" text-anchor="middle" font-size="17" fill="#b23a1e">继电器 5 V · H 档</text>
 <text x="1080" y="382" class="tiny" text-anchor="middle">PA1 · 高电平触发</text>
-<path d="M 840 410 L 920 410 L 920 365 L 970 365" fill="none" stroke="#d9623b" stroke-width="2.2" marker-end="url(#arrow-orange)" />
-<rect x="970" y="435" width="220" height="70" rx="14" fill="#f8e5dd" stroke="#d9623b" stroke-width="1.5" />
-<text x="1080" y="465" class="h2" text-anchor="middle" font-size="16" fill="#d9623b">220 V / 100 W 加热管</text>
+<path d="M 840 410 L 920 410 L 920 365 L 970 365" fill="none" stroke="#b23a1e" stroke-width="2.2" marker-end="url(#arrow-orange)" />
+<rect x="970" y="435" width="220" height="70" rx="14" fill="#f7ebe7" stroke="#b23a1e" stroke-width="1.5" />
+<text x="1080" y="465" class="h2" text-anchor="middle" font-size="16" fill="#b23a1e">220 V / 100 W 加热管</text>
 <text x="1080" y="487" class="tiny" text-anchor="middle">无温控 · 1 L 净水</text>
-<path d="M 1080 400 L 1080 435" fill="none" stroke="#d9623b" stroke-width="2.2" marker-end="url(#arrow-orange)" />
-<text x="1150" y="418" class="small" text-anchor="start" fill="#d9623b">加热</text>
-<rect x="970" y="545" width="220" height="55" rx="14" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5" />
+<path d="M 1080 400 L 1080 435" fill="none" stroke="#b23a1e" stroke-width="2.2" marker-end="url(#arrow-orange)" />
+<text x="1150" y="418" class="small" text-anchor="start" fill="#b23a1e">加热</text>
+<rect x="970" y="545" width="220" height="55" rx="14" fill="#ffffff" stroke="#d9d9d4" stroke-width="1.5" />
 <text x="1080" y="570" class="h2" text-anchor="middle" font-size="15">USART1 → CH340 → PC</text>
 <text x="1080" y="590" class="tiny" text-anchor="middle">t / T / Set / duty · 1 s/行</text>
-<path d="M 840 455 L 900 455 L 900 572 L 970 572" fill="none" stroke="#65716c" stroke-width="1.8" marker-end="url(#arrow-gray)" />
-<rect x="430" y="560" width="410" height="42" rx="10" fill="#e3efeb" stroke="#0e6b5c" stroke-width="1" />
-<text x="635" y="587" class="small" text-anchor="middle" fill="#0e6b5c">1 L 水 · 探头置于水体中部 · 无搅拌存在分层</text>
-<rect x="430" y="620" width="410" height="38" rx="10" fill="#ffffff" stroke="#cfc8ba" stroke-width="1" />
+<path d="M 840 455 L 900 455 L 900 572 L 970 572" fill="none" stroke="#666661" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+<rect x="430" y="560" width="410" height="42" rx="10" fill="#e8f0f3" stroke="#1b5e7a" stroke-width="1" />
+<text x="635" y="587" class="small" text-anchor="middle" fill="#1b5e7a">1 L 水 · 探头置于水体中部 · 无搅拌存在分层</text>
+<rect x="430" y="620" width="410" height="38" rx="10" fill="#ffffff" stroke="#d9d9d4" stroke-width="1" />
 <text x="635" y="645" class="small" text-anchor="middle">控制周期 1 s · 执行周期 10 s · 强弱电继电器隔离</text>
 </svg>

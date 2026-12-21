@@ -1,17 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>水温闭环控制系统 · 陈勇昌的项目作品集</title>
-  <meta name="description" content="基于 STM32F103 的 1 L 水温闭环控制系统：DS18B20 采样、前馈 + PID、10 s 时间比例驱动 100 W 加热管，含 100×100 mm PCB、实测数据与调试记录。">
-  <meta property="og:title" content="水温闭环控制系统 · STM32 + 前馈/PID + 实测数据">
-  <meta property="og:description" content="从方案、仿真、PCB 到整机实测的完整水温闭环项目；包含 40→60℃ 阶跃曲线与 0.2℃ 目标的真实差距分析。">
+  <title>水温闭环控制系统 · 陈勇昌</title>
+  <meta name="description" content="基于 STM32F103C8T6 的 1 L 水温闭环控制系统：DS18B20 采样、前馈 + PID、10 s 时间比例驱动 100 W 加热管，含 100×100 mm PCB、固件、实测数据和视频。">
+  <meta property="og:title" content="水温闭环控制系统 · 陈勇昌">
+  <meta property="og:description" content="STM32F103 + DS18B20 + 前馈/PID + 10 s 时间比例；完整 Keil 工程、实测数据和 40→60 ℃ 曲线。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yunshengcyc-coder.github.io/water-temperature-control/">
-  <meta property="og:image" content="https://yunshengcyc-coder.github.io/assets/img/og-cover.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://yunshengcyc-coder.github.io/assets/img/og-cover.png">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -20,220 +17,160 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="../index.html" aria-label="陈勇昌的项目作品集，返回首页">
-      <span class="brand-mark" aria-hidden="true">CY</span>
-      <span class="brand-text">
-        <strong>陈勇昌</strong>
-        <span>Hardware &amp; Embedded</span>
-      </span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="../index.html">首页</a>
-      <a href="../water-level-controller/index.html">水位控制器</a>
-      <a href="index.html" aria-current="page">水温控制系统</a>
-      <a class="nav-ext" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="wordmark" href="../index.html">陈勇昌<small>自动化 · 硬件项目</small></a>
+    <nav class="site-nav" aria-label="导航">
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#about">关于</a>
+      <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="project-hero">
+  <header class="article-head">
     <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑">
-        <a href="../index.html">首页</a><span class="sep">/</span>
-        <span>项目 02</span><span class="sep">/</span>
-        <span>水温闭环控制系统</span>
-      </nav>
-
-      <div class="project-hero-grid">
-        <div>
-          <p class="eyebrow orange">Project 02 / Embedded Control</p>
-          <h1>水温闭环<br>控制系统</h1>
-          <p class="project-sub">
-            把 1 L 水从 40 ℃ 稳定到 60 ℃：<strong>DS18B20 采样、前馈 + PID 计算、10 s 时间比例驱动 100 W 加热管</strong>，
-            并完成 100×100 mm 双面板 PCB 与整机实测。
-          </p>
-          <dl class="project-meta">
-            <div><dt>Role</dt><dd>独立完成</dd></div>
-            <div><dt>Timeline</dt><dd>2026.10 – 2026.11</dd></div>
-            <div><dt>Course</dt><dd>电子设计竞赛理论与实践</dd></div>
-            <div><dt>Stack</dt><dd>STM32F103 · 前馈 + PID · 继电器</dd></div>
-            <div><dt>Output</dt><dd>固件 + PCB + 实测数据</dd></div>
-          </dl>
-        </div>
-
-        <aside class="key-card" aria-label="关键参数">
-          <p class="eyebrow light">Key Facts / 关键参数</p>
-          <dl>
-            <div class="key-row"><dt>传感器</dt><dd><strong>DS18B20</strong> 12 bit · 0.0625 ℃</dd></div>
-            <div class="key-row"><dt>控制</dt><dd><strong>前馈 + PID</strong> · dt = 1 s</dd></div>
-            <div class="key-row"><dt>执行</dt><dd><strong>10 s</strong> 时间比例 · 100 W</dd></div>
-            <div class="key-row"><dt>PCB</dt><dd>100 × 100 mm 双面板</dd></div>
-            <div class="key-row"><dt>实测</dt><dd>2615 条 · 有效 1924 条</dd></div>
-          </dl>
-        </aside>
+      <div class="article">
+        <a class="back-link" href="../index.html#projects">← 全部项目</a>
+        <h1>水温闭环控制系统</h1>
+        <p class="dek">
+          基于 STM32F103C8T6 的 1 L 水温闭环：DS18B20 采样、前馈 + PID 计算、10 s 时间比例驱动 100 W 加热管。
+          完成了 100×100 mm 控制板、固件和整机测试，也保留了 0.2 ℃ 目标没做到的部分。
+        </p>
+        <dl class="meta">
+          <div><dt>时间</dt><dd>2026.10–2026.11</dd></div>
+          <div><dt>角色</dt><dd>独立完成</dd></div>
+          <div><dt>课程</dt><dd>电子设计竞赛理论与实践</dd></div>
+          <div><dt>硬件</dt><dd>STM32F103C8T6 · DS18B20 · 100 W 加热管</dd></div>
+        </dl>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="project-content">
-    <div class="container content-grid">
-      <div class="content-main prose">
-        <section id="overview">
-          <div class="section-line">
-            <span class="no">01</span>
-            <h2>项目概览</h2>
-            <span class="en">Overview</span>
-          </div>
-          <p class="lead">
-            这是我从零走完整个闭环的项目：先建热模型和仿真，再画原理图 / PCB，写底层时序与控制算法，
-            最后在 1 L 水上做 40 → 60 ℃ 阶跃，把实测曲线和没达到的指标一起如实放出来。
-          </p>
-          <p>
-            被控对象是 1 L 净水 + 220 V / 100 W 无温控电热管。温度在 40–90 ℃ 范围内可设、1 ℃ 步进；
-            DS18B20 以 12 位分辨率每 1 s 采样一次；控制器采用前馈 + PID，输出 0–100% 占空比，
-            再映射到 10 s 窗口里控制继电器通断，等效实现连续调功。实测温度同时送到 LCD1602、TM1637 四位数码管，
-            并通过 USART1 上传到电脑，每秒一行记录时间、温度、设定值和占空比。
-          </p>
-          <p>
-            硬件上完成了 STM32F103C8T6 最小系统、DS18B20、LCD1602、TM1637、三按键、继电器与 220 V 加热回路的搭建；
-            PCB 采用 100×100 mm 双面板、模块化底板，强弱电分离，220 V 回路不进入 PCB 弱电区。
-          </p>
+  <div class="container">
+    <article class="article">
+      <figure class="figure" data-lightbox>
+        <img src="../assets/img/water-temp-board.png" alt="水温控制板成品：模块化底板上插着 STM32F103C8T6、LCD1602、5 V 继电器模块、三个按键和接线端子" width="648" height="486">
+        <figcaption><span class="fig-label">图 1</span>水温控制板：100×100 mm 双面板，STM32、LCD1602、5 V 继电器和三按键以模块形式插在底板上。照片中 LCD 未上电。</figcaption>
+      </figure>
 
-          <div class="metrics-grid">
-            <div class="metric teal"><strong>40–90 ℃</strong><span>可设定范围<br>1 ℃ 步进</span></div>
-            <div class="metric"><strong>0.0625 ℃</strong><span>DS18B20 12 位<br>理论分辨率</span></div>
-            <div class="metric orange"><strong>10 s</strong><span>继电器时间比例<br>最小 10% 功率分辨</span></div>
-            <div class="metric"><strong>100 × 100</strong><span>mm 双面板<br>模块化底板</span></div>
-          </div>
-        </section>
+      <section id="overview">
+        <h2>项目概述</h2>
+        <p class="lead">
+          被控对象是 1 L 净水 + 220 V / 100 W 无温控电热管。温度在 40–90 ℃ 范围内可设，1 ℃ 步进；
+          DS18B20 每 1 s 采样一次；前馈 + PID 输出 0–100% 占空比，再映射到 10 s 窗口里控制继电器通断。
+        </p>
+        <p>
+          实测温度同时送到 LCD1602、TM1637 四位数码管，并通过 USART1 上传到电脑，每秒记录时间、温度、设定值和占空比。
+          硬件上完成了 STM32 最小系统、DS18B20、LCD1602、三按键、继电器与 220 V 加热回路的搭建；
+          控制板是 100×100 mm 双面板，强弱电分离，220 V 不进入 PCB 弱电区。
+        </p>
+        <p>
+          最终能完成 40–90 ℃ 设定、显示、按键、串口输出和闭环控制。基本要求（≤1 ℃）满足；
+          发挥部分（≤0.2 ℃）没有在 5 min 窗口内完全达到，具体数据和原因见“测试”一节。
+        </p>
+      </section>
 
-        <section id="architecture">
-          <div class="section-line">
-            <span class="no">02</span>
-            <h2>系统架构</h2>
-            <span class="en">Architecture</span>
-          </div>
-          <p>
-            系统可以分成四块：<strong>测温</strong>（DS18B20）、<strong>主控</strong>（STM32F103C8T6）、<strong>人机</strong>（按键 + LCD1602 + TM1637）、
-            <strong>执行</strong>（继电器 + 220 V / 100 W 加热管）。主控与弱电接口在一块 100×100 mm 的底板上，
-            220 V 强电只在继电器模块的接线端子上出现。
-          </p>
+      <section id="hardware">
+        <h2>硬件</h2>
+        <p>
+          系统可以分成四块：测温（DS18B20）、主控（STM32F103C8T6）、人机（按键 + LCD1602 + TM1637）、
+          执行（继电器 + 220 V / 100 W 加热管）。主控与弱电接口在一块 100×100 mm 底板上，
+          220 V 强电只在继电器模块的接线端子上出现。
+        </p>
 
+        <figure class="figure" data-lightbox>
+          <img src="../assets/img/water-temp-architecture.svg" alt="水温闭环系统架构图：DS18B20、按键、电源、STM32F103C8T6、LCD1602、TM1637、继电器、加热管和串口" width="1240" height="700">
+          <figcaption><span class="fig-label">图 2</span>系统架构与接口分配。虚线框为 PCB 弱电区，220 V 加热回路不进入 PCB。</figcaption>
+        </figure>
+
+        <h3>引脚分配</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>功能</th><th>引脚</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>DS18B20</td><td>PA0</td><td>单总线数据；板上 4.7 kΩ 上拉到 3.3 V</td></tr>
+              <tr><td>继电器</td><td>PA1</td><td>高电平触发（模块跳线 H 档）；复位默认低电平</td></tr>
+              <tr><td>按键</td><td>PA2 / PA3 / PA4</td><td>温度 + / − / 确认；内部上拉，20 ms 消抖</td></tr>
+              <tr><td>LCD1602</td><td>PB11 RS · PB10 E · PB0/PB1/PA6/PA7 = D4–D7</td><td>4 位数据模式；RW 直接接地</td></tr>
+              <tr><td>TM1637</td><td>PB6 CLK · PB7 DIO</td><td>四位数码管，显示实测温度（1 位小数）</td></tr>
+              <tr><td>串口</td><td>PA9 TX · PA10 RX</td><td>USART1，115200-8-N-1；接 CH340 到电脑</td></tr>
+              <tr><td>下载 / 调试</td><td>PA13 / PA14</td><td>SWD；CubeMX 中保留</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>控制板与 PCB</h3>
+        <ul>
+          <li><strong>100×100 mm 双面板：</strong>放下 1602 液晶、STM32 最小系统板、继电器端子、数码管接口和四个 M3 安装孔。</li>
+          <li><strong>模块化底板：</strong>板上只焊排母、排针、端子、按键和少量阻容；模块坏了可以直接换。</li>
+          <li><strong>强弱电分离：</strong>220 V 不进入 PCB；继电器线圈和触点在模块内部隔离，板上只走 5 V / 3.3 V 弱电。</li>
+          <li><strong>布线：</strong>信号线 0.25–0.3 mm，5 V / 3.3 V 电源线 0.5–0.8 mm，顶层和底层各铺一次 GND 铜；DRC 通过后导出 Gerber。</li>
+          <li><strong>供电：</strong>5 V 从 DC005 输入，3.3 V 由 STM32 板载稳压器提供，全板只有一个 3.3 V 来源。</li>
+        </ul>
+
+        <div class="photo-grid two">
           <figure class="figure" data-lightbox>
-            <img src="../assets/img/water-temp-architecture.svg" alt="水温闭环控制系统架构图：DS18B20、按键、电源、STM32F103C8T6、LCD1602、TM1637、继电器、加热管与串口" loading="lazy">
-            <figcaption><span class="fig-no">FIG. 01</span><span>系统架构与接口分配。虚线框为 PCB 弱电区；220 V 加热回路不进入 PCB。</span></figcaption>
+            <img src="../assets/img/water-temp-pcb-layout.png" alt="PCB 顶层与底层布线、铺铜、排母和端子位置" width="648" height="325">
+            <figcaption>顶层（左）与底层（右）布线和铺铜。</figcaption>
           </figure>
-
-          <h3>引脚分配</h3>
-          <div class="spec-table-wrap">
-            <table class="spec">
-              <thead>
-                <tr><th>功能</th><th>引脚</th><th>说明</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>DS18B20</td><td>PA0</td><td>单总线数据；板上 4.7 kΩ 上拉到 3.3 V</td></tr>
-                <tr><td>继电器</td><td>PA1</td><td>高电平触发（模块跳线 H 档）；复位默认低电平，不误加热</td></tr>
-                <tr><td>按键</td><td>PA2 / PA3 / PA4</td><td>温度 + / − / 确认；内部上拉，20 ms 消抖</td></tr>
-                <tr><td>LCD1602</td><td>PB11 RS · PB10 E · PB0/PB1/PA6/PA7 = D4–D7</td><td>4 位数据模式；RW 直接接地</td></tr>
-                <tr><td>TM1637</td><td>PB6 CLK · PB7 DIO</td><td>四位数码管，显示实测温度（1 位小数）</td></tr>
-                <tr><td>串口</td><td>PA9 TX · PA10 RX</td><td>USART1，115200-8-N-1；接 CH340 到电脑</td></tr>
-                <tr><td>下载 / 调试</td><td>PA13 / PA14</td><td>SWD；CubeMX 中保留</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>PCB 与结构</h3>
-          <ul>
-            <li><strong>100×100 mm 双面板：</strong>刚好放下 1602 液晶、STM32 最小系统板、继电器端子、数码管接口和四个 M3 安装孔。</li>
-            <li><strong>模块化底板：</strong>板上只焊排母、排针、端子、按键和少量阻容；STM32、LCD、继电器、数码管都以模块插接，坏哪块换哪块。</li>
-            <li><strong>强弱电分离：</strong>220 V 不进入 PCB；继电器线圈侧和触点侧在模块内部隔离，板上只走 5 V / 3.3 V 弱电。</li>
-            <li><strong>布局与布线：</strong>接口靠边、模块居中；信号线 0.25–0.3 mm，5 V / 3.3 V 电源线 0.5–0.8 mm，顶层/底层各铺一次 GND 铜；DRC 通过后导出 Gerber。</li>
-            <li><strong>供电：</strong>5 V 从 DC005 输入，3.3 V 由 STM32 板载稳压器提供，全板只有一个 3.3 V 来源，避免两个稳压器并联互相顶。</li>
-          </ul>
-
-          <div class="callout">
-            <p class="callout-title">为什么做成模块化底板</p>
-            <p>
-              这个项目的目标是“把闭环走通、把问题定位清楚”，不是做小型化产品。模块化底板把焊接难度集中在排母和端子上，
-              任一模块损坏可以直接替换；缺点是体积和成本比全集成方案高。如果要做产品，下一步才是把 MCU、电源、驱动集成到一块板上。
-            </p>
-          </div>
-
-          <h3>实物与 PCB 记录</h3>
-          <div class="photo-grid two">
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-board.png" alt="水温控制板成品：模块化底板、STM32F103C8T6、LCD1602、5V 继电器模块、三个按键与接线端子" loading="lazy">
-              <figcaption><span class="photo-tag">BOARD / 成品</span>焊接完成的模块化底板：STM32、LCD1602、5 V 继电器、三按键与接线端子。照片中 LCD 未上电，显示效果见测试视频。</figcaption>
-            </figure>
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-pcb-layout.png" alt="水温控制 PCB 布线图：顶层与底层走线、铺铜、排母和端子位置" loading="lazy">
-              <figcaption><span class="photo-tag">PCB / 布线</span>顶层（左）与底层（右）布线、铺铜；信号线 0.25–0.3 mm，电源线加粗，GND 铺铜。</figcaption>
-            </figure>
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-pcb-3d.png" alt="水温控制 PCB 3D 预览图：100×100mm 双面板、排母、按键、端子和安装孔" loading="lazy">
-              <figcaption><span class="photo-tag">PCB / 3D</span>3D 预览：100×100 mm 双面板、四角 M3 安装孔、接口靠边、模块居中。</figcaption>
-            </figure>
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-schematic.png" alt="水温控制系统嘉立创 EDA 原理图：STM32F103C8T6、LCD1602、TM1637、继电器、按键与串口" loading="lazy">
-              <figcaption><span class="photo-tag">SCHEMATIC / 原理图</span>嘉立创 EDA 原理图（字符较小，点击放大）：主控、显示、按键、继电器与串口接口。</figcaption>
-            </figure>
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-breadboard-work-stop.png" alt="水温控制面包板联调：继电器吸合与释放两种状态" loading="lazy">
-              <figcaption><span class="photo-tag">BREADBOARD / 吸合与释放</span>面包板逐模块联调：继电器吸合 / 释放两种状态（左 / 右），用于验证驱动与指示灯逻辑。</figcaption>
-            </figure>
-            <figure class="photo-card" data-lightbox>
-              <img src="../assets/img/water-temp-breadboard-relay.png" alt="水温控制面包板联调：继电器关断与吸合指示" loading="lazy">
-              <figcaption><span class="photo-tag">BREADBOARD / 继电器</span>面包板阶段单独验证继电器输入与状态指示，确认高电平触发档（H）动作可靠。</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="control">
-          <div class="section-line">
-            <span class="no">03</span>
-            <h2>控制策略</h2>
-            <span class="en">Control Strategy</span>
-          </div>
-          <p>
-            控制量由两部分叠加：<strong>前馈</strong>先把维持当前温度所需的稳态功率给出来，<strong>PID</strong> 再修正残差和动态过程。
-            最终输出是 0–100% 的占空比，在 10 s 窗口里换算成继电器导通时间，用开关器件等效连续调功。
-          </p>
-
           <figure class="figure" data-lightbox>
-            <img src="../assets/img/water-temp-control-loop.svg" alt="水温控制环路：设定值、前馈加 PID、占空比、10 秒时间比例、继电器、加热管、1 L 水与 DS18B20 反馈" loading="lazy">
-            <figcaption><span class="fig-no">FIG. 02</span><span>控制环路：前馈给稳态工作点，PID 修正误差；10 s 时间比例把占空比变成继电器导通时间。</span></figcaption>
+            <img src="../assets/img/water-temp-pcb-3d.png" alt="100×100mm PCB 3D 预览图" width="239" height="208">
+            <figcaption>3D 预览：四角 M3 安装孔、接口靠边、模块居中。</figcaption>
           </figure>
+          <figure class="figure" data-lightbox>
+            <img src="../assets/img/water-temp-schematic.png" alt="嘉立创 EDA 原理图：STM32、LCD1602、TM1637、继电器、按键和串口" width="514" height="364">
+            <figcaption>嘉立创 EDA 原理图（点击放大）。</figcaption>
+          </figure>
+          <figure class="figure" data-lightbox>
+            <img src="../assets/img/water-temp-breadboard-work-stop.png" alt="面包板联调：继电器吸合和释放两种状态" width="646" height="228">
+            <figcaption>面包板逐模块联调：继电器吸合 / 释放。</figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <h3>前馈：先给稳态功率</h3>
-          <p>
-            1 L 水 + 100 W 加热管可以近似成一阶热模型：<span class="mono">C·dT/dt = d·P_max − U·A·(T − T_amb)</span>。
-            稳态时 dT/dt = 0，解出维持设定温度所需的占空比：
-          </p>
-          <div class="formula">
-            d_ff = U·A × (T_set − T_amb) / P_max<br>
-            <span class="dim">取 U·A = 0.9 W/K，P_max = 100 W，T_amb = 25 ℃，T_set = 60 ℃：</span><br>
-            d_ff = 0.9 × (60 − 25) / 100 = <span class="hl">0.315</span> → 31.5%
-          </div>
-          <p>
-            如果没有前馈，PID 的积分项要一点点“试”出这个 31.5%，升温阶段容易积分饱和、接近设定值时冲过头。
-            有了前馈，系统一开始就工作在接近稳态的占空比附近，PID 只需要处理小偏差。
-          </p>
+      <section id="control">
+        <h2>控制</h2>
+        <p>
+          控制量由两部分叠加：<strong>前馈</strong>先把维持当前温度所需的稳态功率给出来，<strong>PID</strong> 再修正残差和动态过程。
+          输出是 0–100% 的占空比，在 10 s 窗口里换算成继电器导通时间，用开关器件等效连续调功。
+        </p>
 
-          <h3>PID 与抗积分饱和</h3>
-          <div class="formula">
-            u(t) = d_ff + Kp·e + Ki·∫e dt + Kd·de/dt<br>
-            <span class="dim">Kp = 0.35 · Ki = 0.0006 · Kd = 2.0 · dt = 1 s · 输出限幅 0～1</span><br>
-            <span class="dim">当输出达到 0 或 1 时冻结积分累加，退出饱和后再恢复积分。</span>
-          </div>
-          <p>
-            这里最容易忽略的是积分饱和：升温阶段误差很大，如果积分一直累加，即使温度已经接近 60 ℃，积分项仍然会把输出顶在 100%，
-            造成明显超调。代码里的处理是“先算输出、限幅，只有没饱和时才把 dInc 加进积分”。
-          </p>
+        <figure class="figure" data-lightbox>
+          <img src="../assets/img/water-temp-control-loop.svg" alt="水温控制环路：设定值、前馈加 PID、占空比、10 秒时间比例、继电器、加热管、1 L 水与 DS18B20 反馈" width="1200" height="710">
+          <figcaption><span class="fig-label">图 3</span>控制环路：前馈给稳态工作点，PID 修正误差；10 s 时间比例把占空比变成继电器导通时间。</figcaption>
+        </figure>
 
-          <div class="code-block">
-            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>user_app.c · 1 s 控制周期（节选）</span></div>
-            <pre><code><span class="c">/* 1 s 采样后：前馈 + PID + 抗积分饱和 */</span>
+        <h3>前馈</h3>
+        <p>
+          1 L 水 + 100 W 加热管可以近似成一阶热模型：<span class="mono">C·dT/dt = d·P_max − U·A·(T − T_amb)</span>。
+          稳态时 dT/dt = 0，解出维持设定温度所需的占空比：
+        </p>
+        <div class="formula">
+          d_ff = U·A × (T_set − T_amb) / P_max<br>
+          <span class="dim">取 U·A = 0.9 W/K，P_max = 100 W，T_amb = 25 ℃，T_set = 60 ℃：</span><br>
+          d_ff = 0.9 × (60 − 25) / 100 = <span class="hl">0.315</span> → 31.5%
+        </div>
+        <p>
+          没有前馈时，PID 的积分项要一点点“试”出这个 31.5%，升温阶段容易积分饱和、接近设定值时冲过头。
+          有了前馈，系统一开始就工作在接近稳态的占空比附近，PID 只需要处理小偏差。
+        </p>
+
+        <h3>PID 与抗积分饱和</h3>
+        <div class="formula">
+          u(t) = d_ff + Kp·e + Ki·∫e dt + Kd·de/dt<br>
+          <span class="dim">Kp = 0.35 · Ki = 0.0006 · Kd = 2.0 · dt = 1 s · 输出限幅 0～1</span><br>
+          <span class="dim">当输出达到 0 或 1 时冻结积分累加，退出饱和后再恢复积分。</span>
+        </div>
+        <p>
+          升温阶段误差很大，如果积分一直累加，即使温度已经接近 60 ℃，积分项仍然会把输出顶在 100%，造成明显超调。
+          代码里的处理是“先算输出、限幅，只有没饱和时才把 dInc 加进积分”。
+        </p>
+
+        <div class="code-block">
+          <div class="code-label">user_app.c · 1 s 控制周期</div>
+          <pre><code><span class="c">/* 1 s 采样后：前馈 + PID + 抗积分饱和 */</span>
 err  = (g_setp - g_temp) / 10.0f;
 dff  = PLANT_UA * ((g_setp / 10.0f) - T_AMBIENT) / HEATER_PMAX;
 dInc = PID_KI * err;
@@ -245,405 +182,225 @@ out  = dff + PID_KP * err + (g_integral + dInc)
 <span class="k">else</span>                 g_integral += dInc;
 g_prev_err = err;
 g_duty = out;</code></pre>
-          </div>
+        </div>
 
-          <h3>10 s 时间比例：把占空比变成继电器导通时间</h3>
-          <div class="code-block">
-            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>user_app.c · 继电器时间比例（节选）</span></div>
-            <pre><code><span class="c">/* 10 s 窗口：phase 在 0～9999 ms 循环；H 档高电平 = 加热 */</span>
+        <h3>10 s 时间比例</h3>
+        <div class="code-block">
+          <div class="code-label">user_app.c · 继电器时间比例</div>
+          <pre><code><span class="c">/* 10 s 窗口：phase 在 0～9999 ms 循环；H 档高电平 = 加热 */</span>
 phase = now % RELAY_WINDOW_MS;                 <span class="c">/* 10000 ms */</span>
 on_ms = (uint32_t)(g_duty * (float)RELAY_WINDOW_MS);
 <span class="k">if</span> (phase &lt; on_ms) { RELAY_ON(); } <span class="k">else</span> { RELAY_OFF(); }</code></pre>
-          </div>
-          <p>
-            继电器只能通/断，不能连续调压。10 s 窗口是最小分辨率 10% 的“平均功率”：
-            例如 31.5% 对应 3.15 s 导通、6.85 s 断开。窗口太短继电器动作太频繁；太长温度波动大，所以取 10 s 作为折中。
-          </p>
-
-          <h3>采样与底层时序</h3>
-          <p>
-            DS18B20 是单总线器件，复位、读时隙、写时隙都是微秒级。代码用 Cortex-M3 的 DWT 周期计数器做微秒延时，
-            不占用定时器；同时把 12 位转换拆成“启动转换 → 等 800 ms（期间按键照常响应）→ 读取结果”，
-            避免阻塞主循环。12 位转换时间典型 750 ms，所以采样周期取 1 s 刚好够用；1 L 水的热惯性也远大于 1 s。
-          </p>
-
-          <h3>仿真：先验证控制方向，再上实物</h3>
-          <p>
-            代码里用 <span class="mono">#if SIMULATION</span> 留了一个编译开关：仿真时把“读 DS18B20”替换成一阶热模型计算值，
-            在 Keil 的 Logic Analyzer 里观察温度 <span class="mono">g_plot_T</span> 与设定值 <span class="mono">g_plot_Set</span>；
-            实物时切回真实传感器。模型取 C ≈ 4486 J/K、U·A ≈ 0.9 W/K、P = 100 W、环境 25 ℃。
-          </p>
-          <p>
-            仿真只能验证控制方向、限幅和显示/串口流程，不能替代实测。报告记录的仿真理想结果（超调约 0.39 ℃、稳态误差约 0.08 ℃）
-            明显优于后面的实测；真实对象有热分层、探头滞后、继电器量化，这些都不在模型里。
-          </p>
-        </section>
-
-        <section id="results">
-          <div class="section-line">
-            <span class="no">04</span>
-            <h2>实测结果</h2>
-            <span class="en">Measured Results</span>
-          </div>
-          <p>
-            测试对象为 1 L 净水 + 100 W 无温控电热管。通过按键把设定值从 40 ℃ 调到 60 ℃，USART1 以 1 s 周期记录
-            <span class="mono">时间 / 温度 / 设定值 / 占空比</span>，共 2615 条原始样本，覆盖约 43.6 min。
-          </p>
-
-          <figure class="figure" data-lightbox>
-            <img src="../assets/img/water-temp-test-curve.svg" alt="40 到 60 摄氏度阶跃实测曲线：40 摄氏度段峰值 40.6 摄氏度，60 摄氏度段峰值 60.7 摄氏度，末段 59.3 到 59.5 摄氏度" loading="lazy">
-            <figcaption><span class="fig-no">FIG. 03</span><span>40 → 60 ℃ 阶跃实测。橙色阴影为判无效的数据区间；603–1200 s 因探头误触加热管，598 s 数据被剔除。</span></figcaption>
-          </figure>
-
-          <h3>关键数据</h3>
-          <div class="metrics-grid">
-            <div class="metric orange"><strong>40.6 ℃</strong><span>40 ℃ 段峰值<br>超调 0.6 ℃</span></div>
-            <div class="metric orange"><strong>60.7 ℃</strong><span>60 ℃ 段峰值<br>超调 0.7 ℃</span></div>
-            <div class="metric teal"><strong>0.2 ℃</strong><span>末段 65 s<br>59.3–59.5 ℃ 峰峰值</span></div>
-            <div class="metric"><strong>1.4 ℃</strong><span>60 ℃ 段 5 min<br>59.3–60.7 ℃ 峰峰值</span></div>
-          </div>
-
-          <div class="spec-table-wrap">
-            <table class="spec">
-              <thead>
-                <tr><th>阶段</th><th>最大值 / 超调</th><th>最后 5 min 范围</th><th>均值 / 偏差</th><th>结论</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>40 ℃ 段</td>
-                  <td>40.6 ℃ / +0.6 ℃</td>
-                  <td>40.1–40.6 ℃（0.5 ℃ 峰峰值）</td>
-                  <td>40.44 ℃ / +0.44 ℃</td>
-                  <td>基本要求 ≤1 ℃ 满足</td>
-                </tr>
-                <tr>
-                  <td>60 ℃ 段</td>
-                  <td>60.7 ℃ / +0.7 ℃</td>
-                  <td>59.3–60.7 ℃（1.4 ℃ 峰峰值）</td>
-                  <td>59.4 ℃ / −0.6 ℃（末段 65 s）</td>
-                  <td>基本要求 ≤1 ℃ 满足；0.2 ℃ 目标未完全达到</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout orange">
-            <p class="callout-title">为什么这里写 1.4 ℃，而不是只写 0.2 ℃</p>
-            <p>
-              报告里“稳态波动 0.2 ℃”来自最后 65 s 的窗口：59.3–59.5 ℃。但把 60 ℃ 段最后 5 min 全部拿出来看，
-              温度在 59.3–60.7 ℃ 之间有一个缓慢的周期性波动，峰峰值约 1.4 ℃。两个数字都是真的，区别是统计窗口。
-              我选择把 5 min 窗口写出来，因为它对应任务书里“稳定后 5 min 内最大偏差”的测试方法；
-              0.2 ℃ 只能说明末段这一小段，不能代表整个稳态。
-            </p>
-          </div>
-
-          <p>
-            这个结果说明：<strong>基本要求（≤1 ℃）是满足的，发挥部分（≤0.2 ℃ 静态误差）没有完全达到。</strong>
-            没达到的原因不是“代码没跑通”，而是几个真实的物理与执行限制：
-          </p>
-          <ul>
-            <li><strong>继电器量化：</strong>10 s 窗口最小功率分辨率是 10%，对应约 10 W；在 60 ℃ 附近维持功率只有约 30–35 W，调节是“30 W / 40 W”级别的台阶。</li>
-            <li><strong>测温滞后：</strong>DS18B20 有不锈钢探头热惯性，读数滞后于真实水温；无搅拌时加热管附近与水体中部存在温度分层。</li>
-            <li><strong>积分偏小 / 慢周期：</strong>Ki = 0.0006 比较保守，残差收敛慢；60 ℃ 段末段仍有约 −0.6 ℃ 的偏差。</li>
-            <li><strong>加热管余热：</strong>继电器断开后管壁余热继续向水中释放，进一步加大波动。</li>
-          </ul>
-
-          <h3>数据质量：为什么剔除了 26.4%</h3>
-          <p>
-            原始数据 2615 条，有效 1924 条；无效 691 条，占 26.4%。最大的一段无效数据是 603–1200 s（598 s）：
-            测试时探头被碰了一下、贴到加热管附近，读数瞬间虚高到 44.6 ℃，控制器误判“已经超温”而停止加热。
-            这段数据不是水温真实变化（100 W 加热 1 L 水每秒最多升约 0.02 ℃），所以我把它标为无效，但在 CSV 里保留原始行和状态列；
-            图表上用阴影标出，没有偷偷删掉。其余无效段还包括 75–100 s、470–474 s、1560–1580 s 等异常跳变。
-          </p>
-          <div class="spec-table-wrap">
-            <table class="spec">
-              <thead>
-                <tr><th>统计项</th><th>数量 / 比例</th><th>说明</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>原始样本</td><td>2615 条</td><td>1 s/条，约 43.6 min</td></tr>
-                <tr><td>有效样本</td><td>1924 条</td><td>用于曲线与指标计算</td></tr>
-                <tr><td>无效样本</td><td>691 条 / 26.4%</td><td>探头误触、异常跳变；原始值保留在 CSV</td></tr>
-                <tr><td>主要无效区间</td><td>603–1200 s（598 s）</td><td>探头贴到加热管，读数虚高</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>加热测试视频</h3>
-          <figure class="video-figure">
-            <video controls preload="metadata" poster="../assets/media/water-temp-demo-poster.jpg" playsinline>
-              <source src="../assets/media/water-temp-demo.mp4" type="video/mp4">
-              你的浏览器不支持视频播放。可以<a href="../assets/media/water-temp-demo.mp4">下载这段视频</a>。
-            </video>
-            <figcaption><span class="fig-no">VIDEO</span><span>加热测试节选（24 s，原视频 60 s）：七段管显示在 60 ℃ 附近；用于展示整机运行状态，定量指标以上方 1 s 串口数据为准。</span></figcaption>
-          </figure>
-
-          <h3>仿真与实测的差距</h3>
-          <div class="spec-table-wrap">
-            <table class="spec">
-              <thead>
-                <tr><th>项目</th><th>仿真（一阶热模型）</th><th>实测（1 L 水）</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>超调</td><td>报告记录约 0.39 ℃</td><td>40 ℃ 段 0.6 ℃；60 ℃ 段 0.7 ℃</td></tr>
-                <tr><td>稳态误差</td><td>报告记录约 0.08 ℃</td><td>末段 65 s 波动 0.2 ℃；5 min 范围 1.4 ℃；末段偏差约 −0.6 ℃</td></tr>
-                <tr><td>模型覆盖</td><td>集中热容 + 线性散热</td><td>热分层、探头滞后、继电器量化、加热管余热</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            仿真帮我快速确认了前馈方向、PID 极性和限幅逻辑，但如果拿仿真数值去写“实测达到 0.08 ℃”，是不诚实的。
-            这个项目最有价值的结论，恰恰是<strong>知道模型哪里不够</strong>。
-          </p>
-
-          <figure class="figure" data-lightbox>
-            <img src="../assets/img/keil-simulation.png" alt="Keil uVision5 逻辑分析仪中的 g_plot_T 与 g_plot_Set 曲线以及串口输出" loading="lazy">
-            <figcaption><span class="fig-no">FIG. 04</span><span>Keil uVision5 仿真截图：Logic Analyzer 观察温度与设定值，UART #1 打印 t / T / Set / duty；用于上实物前验证控制方向与串口流程。</span></figcaption>
-          </figure>
-        </section>
-
-        <section id="debug">
-          <div class="section-line">
-            <span class="no">05</span>
-            <h2>调试记录</h2>
-            <span class="en">Debug Log</span>
-          </div>
-          <p>
-            这个项目有一半时间花在“为什么不对”上。下面六个问题都是实际遇到的，也是我最想在面试里讲的：
-            它们能说明我是不是只会按教程接线。
-          </p>
-
-          <div class="debug-grid">
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 01</span><span class="dbg-tag">电源</span></div>
-              <h4>5 V 轨只有 3.4 V，3.3 V 掉到 2.4 V</h4>
-              <p>面包板电源模块用 5 V 输入时，5 V 输出只有约 3.4 V；STM32 板载稳压器跌出工作区，3V3 只剩 2.4 V，LCD 和数码管都发暗。</p>
-              <p class="fix">修复：改用 9 V 适配器给电源模块，5 V 恢复正常；从此养成“上电先量两条电源轨”的习惯。</p>
-            </article>
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 02</span><span class="dbg-tag">显示</span></div>
-              <h4>LCD1602 只显示一排方块</h4>
-              <p>初始化时序按 4 位模式写了，但屏幕一直停在“一排方块”。查了很久，发现 CubeMX 只为配置过的引脚所在端口开时钟，而 LCD 的 RS/E 在 GPIOB 上，GPIOB 时钟没开。</p>
-              <p class="fix">修复：在初始化里显式打开 GPIOA / GPIOB / GPIOC 时钟；LCD 正常显示。教训：先查时钟，再查接线。</p>
-            </article>
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 03</span><span class="dbg-tag">继电器</span></div>
-              <h4>低电平触发档，继电器关不断</h4>
-              <p>模块跳线在 L 档时，无论 PA1 输出高低，继电器始终吸合。原因是 5 V 模块的光耦 LED 接在 +5 V 与 IN 之间，STM32 输出 3.3 V 时两端还有约 1.7 V 压差，仍有电流。</p>
-              <p class="fix">修复：跳线改到 H（高电平触发）档；3.3 V 足以可靠开/关，而且复位时 PA1 默认低电平，继电器自动断开，更安全。</p>
-            </article>
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 04</span><span class="dbg-tag">数据</span></div>
-              <h4>探头贴到加热管，数据瞬间虚高</h4>
-              <p>测试中探头被碰了一下，读数跳到 44.6 ℃，控制器误判超温并停止加热，导致 603–1200 s 共 598 s 数据不可用。</p>
-              <p class="fix">处理：把探头固定在水体中部、离加热管 3–5 cm；该段数据判无效但保留原始行；最终剔除 691 条（26.4%），图上阴影标注。</p>
-            </article>
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 05</span><span class="dbg-tag">器件</span></div>
-              <h4>TM1637 数码管完全不亮</h4>
-              <p>供电、接线、CLK/DIO 时序都查过，代码换过、引脚换过，仍不亮。最后换了一块同型号模块，正常。</p>
-              <p class="fix">修复：更换模块。教训：软件、供电、接线都排除后，要果断怀疑器件本身，别在代码里反复绕。</p>
-            </article>
-            <article class="debug-card">
-              <div class="dbg-top"><span class="dbg-no">DBG 06</span><span class="dbg-tag">封装</span></div>
-              <h4>轻触按键选成了贴片封装</h4>
-              <p>原理图里“6×6 轻触开关”既有直插也有贴片，误选了 SMD 封装；板子回来是平焊盘，手上却是直插按键。</p>
-              <p class="fix">修复：重新购买对应封装/飞线处理；之后画板前逐个点开封装确认，尤其是开关、排母、端子。</p>
-            </article>
-          </div>
-          <div class="callout">
-            <p class="callout-title">我的排故顺序</p>
-            <p>
-              先量电源（5 V / 3.3 V / GND）→ 再查时钟与复位 → 再逐模块验证（DS18B20 读数、按键、LCD、数码管、继电器）→ 最后整机联调。
-              每一步都有明确的“通过标准”，一步不过不往下走；这比一上来就改 PID 参数有效得多。
-            </p>
-          </div>
-        </section>
-
-        <section id="limitations">
-          <div class="section-line">
-            <span class="no">06</span>
-            <h2>限制与改进</h2>
-            <span class="en">Limitations</span>
-          </div>
-          <p>
-            这个系统在 1 L 水、100 W 加热、室温环境的条件下完成了基本要求；但它离“产品”还有距离。主要限制：
-          </p>
-          <ul>
-            <li><strong>0.2 ℃ 指标没有在 5 min 窗口内完全达到：</strong>实测 60 ℃ 段 5 min 峰峰值 1.4 ℃，末段 65 s 才收窄到 0.2 ℃。原因见上：继电器量化、探头滞后、无搅拌、积分偏保守。</li>
-            <li><strong>无搅拌：</strong>加热管附近水温高、水体上部/边缘低，DS18B20 的单点读数不能代表整体平均温度；需要加小水泵循环或磁力搅拌。</li>
-            <li><strong>继电器寿命与噪声：</strong>10 s 窗口意味着每小时约 360 次动作；长时间运行应改用固态继电器（SSR）或过零触发可控硅。</li>
-            <li><strong>安全防护：</strong>220 V 加热管没有防干烧、超温熔断和 enclosure；当前是课程实验平台，必须在有人值守、带漏电保护的条件下使用。</li>
-            <li><strong>参数依赖对象：</strong>前馈的 U·A 和热容 C 是针对 1 L 水 + 100 W 整定的；换水量、容器或环境温度后需要重新估算/整定。</li>
-          </ul>
-          <div class="callout orange">
-            <p class="callout-title">如果重做一次，我会改什么</p>
-            <p>
-              第一，把继电器换成 SSR 或过零触发，把 10 s 窗口缩短到 1 s，提升功率分辨率；第二，加一个小水泵做水体循环；
-              第三，把探头固定在支架上、离加热管固定距离；第四，用双速率采样（快速 9 位 + 精确 12 位）和自整定/模糊规则，
-              最后再把 220 V 部分的防干烧、超温保护和外壳做完整。
-            </p>
-          </div>
-        </section>
-
-        <section id="qa">
-          <div class="section-line">
-            <span class="no">07</span>
-            <h2>答辩速记</h2>
-            <span class="en">Interview Notes</span>
-          </div>
-          <p>如果面试官只给你三分钟，下面几个问题最能说明这个项目是不是你亲手做的。</p>
-          <details class="faq" open>
-            <summary>为什么用“前馈 + PID”，不直接用 PID？</summary>
-            <div class="faq-body">
-              <p>前馈用热平衡方程先算出维持设定温度所需的稳态占空比（60 ℃、25 ℃ 环境、1 L 水、100 W 加热时约 31.5%），让系统一开始就在稳态工作点附近；PID 只负责修正残差和动态过程。这样积分项不用从零慢慢累积，超调和积分饱和都会小很多。</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>为什么时间比例窗口取 10 s？</summary>
-            <div class="faq-body">
-              <p>继电器只能通断。10 s 窗口的功率分辨率是 10%（100 W 加热管对应 10 W 一档），窗口再短继电器动作太频繁，窗口再长温度波动更大。10 s 是“执行器寿命”和“控制精度”的折中；更好的方案是 SSR 过零触发，把窗口缩短到 1 s 甚至更短。</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>0.2 ℃ 的指标为什么没达到？</summary>
-            <div class="faq-body">
-              <p>任务书的 0.2 ℃ 是“稳定后 5 min 内最大偏差”。我实测 60 ℃ 段最后 5 min 在 59.3–60.7 ℃ 之间缓慢波动，峰峰值 1.4 ℃；最后 65 s 才收窄到 59.3–59.5 ℃。主要原因是继电器 10 s 时间比例的 10% 功率台阶、DS18B20 探头滞后、没有搅拌导致的热分层，以及偏保守的积分增益。基本要求 ≤1 ℃ 是满足的，发挥部分没有完全达到。</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>DS18B20 为什么用 DWT 延时，不用 HAL_Delay？</summary>
-            <div class="faq-body">
-              <p>DS18B20 是单总线器件，复位、读时隙、写时隙都是微秒级；HAL_Delay 最小单位是毫秒，而且依赖 SysTick 中断，精度不够。代码用 Cortex-M3 的 DWT 周期计数器做微秒延时，72 MHz 下 1 µs = 72 个周期，不占用定时器。</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>仿真结果和实测为什么差这么多？</summary>
-            <div class="faq-body">
-              <p>仿真用的是一阶集中热模型，把 1 L 水当成一个温度均匀的质点，忽略热分层、探头热惯性、加热管余热和继电器量化。报告记录的仿真理想结果（超调约 0.39 ℃、稳态误差约 0.08 ℃）只能验证控制方向和参数趋势，不能当成实测。实测 5 min 窗口 1.4 ℃ 才是最终结论。</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>如果现在把设定值改成 80 ℃，会发生什么？</summary>
-            <div class="faq-body">
-              <p>误差变大，输出会到 100% 满功率，积分被冻结；接近 80 ℃ 时前馈会给出约 49.5% 的基准占空比（0.9×55/100），PID 再修正。但 80 ℃ 散热更快、蒸发更明显，模型参数会偏，需要重新整定；还必须有人值守并防止干烧。</p>
-            </div>
-          </details>
-        </section>
-
-        <section id="resources">
-          <div class="section-line">
-            <span class="no">08</span>
-            <h2>资料与链接</h2>
-            <span class="en">Resources</span>
-          </div>
-          <p>
-            固件、实测数据、元件清单、Keil 仿真截图、原理图 / PCB 截图与实物照片都在本页；可以直接下载下面的文件，或到 GitHub 查看完整页面源码。
-          </p>
-          <div class="download-grid">
-            <a class="download-card" href="../assets/files/water-temp-firmware.zip" download>
-              <span class="dl-k">FIRMWARE / ZIP</span>
-              <span class="dl-t">固件源码</span>
-              <span class="dl-s">user_app.c / user_app.h</span>
-            </a>
-            <a class="download-card" href="../assets/files/data/water-temp-test.csv" download>
-              <span class="dl-k">DATA / CSV</span>
-              <span class="dl-t">40 → 60 ℃ 实测数据</span>
-              <span class="dl-s">2615 行；含有效/无效标记</span>
-            </a>
-            <a class="download-card" href="../assets/files/data/water-temp-bom.csv" download>
-              <span class="dl-k">BOM / CSV</span>
-              <span class="dl-t">元件清单</span>
-              <span class="dl-s">位号、参数、封装与作用</span>
-            </a>
-            <a class="download-card" href="../assets/img/keil-simulation.png" download>
-              <span class="dl-k">IMAGE / PNG</span>
-              <span class="dl-t">Keil 仿真截图</span>
-              <span class="dl-s">Logic Analyzer + UART 输出</span>
-            </a>
-            <a class="download-card" href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io/tree/main/water-temperature-control" target="_blank" rel="noopener">
-              <span class="dl-k">SOURCE</span>
-              <span class="dl-t">GitHub 页面源码 ↗</span>
-              <span class="dl-s">HTML / 图表 / 资料</span>
-            </a>
-            <a class="download-card" href="../index.html">
-              <span class="dl-k">BACK</span>
-              <span class="dl-t">返回作品集首页</span>
-              <span class="dl-s">查看另一个项目</span>
-            </a>
-          </div>
-
-          <div class="link-box">
-            <div>
-              <span class="lb-label">RESUME LINK / 简历用链接</span>
-              <a class="lb-url" href="https://yunshengcyc-coder.github.io/water-temperature-control/">https://yunshengcyc-coder.github.io/water-temperature-control/</a>
-            </div>
-            <button class="copy-btn" type="button" data-copy="https://yunshengcyc-coder.github.io/water-temperature-control/">复制链接</button>
-          </div>
-
-          <div class="project-nav">
-            <a href="../water-level-controller/index.html">
-              <span class="pn-k">← PREVIOUS</span>
-              <span class="pn-t">水位控制器</span>
-            </a>
-            <a class="next" href="../index.html">
-              <span class="pn-k">BACK TO INDEX →</span>
-              <span class="pn-t">作品集首页</span>
-            </a>
-          </div>
-        </section>
-      </div>
-
-      <aside class="content-aside" aria-label="本页目录">
-        <p class="eyebrow">On This Page</p>
-        <ul>
-          <li><a href="#overview">01 / 项目概览</a></li>
-          <li><a href="#architecture">02 / 系统架构</a></li>
-          <li><a href="#control">03 / 控制策略</a></li>
-          <li><a href="#results">04 / 实测结果</a></li>
-          <li><a href="#debug">05 / 调试记录</a></li>
-          <li><a href="#limitations">06 / 限制与改进</a></li>
-          <li><a href="#qa">07 / 答辩速记</a></li>
-          <li><a href="#resources">08 / 资料与链接</a></li>
-        </ul>
-        <div class="aside-note">
-          <strong>数据口径</strong><br>
-          曲线来自 1 s 串口实测；0.2 ℃ 是末段 65 s 的峰峰值，5 min 窗口为 1.4 ℃。页面保留原始数据与无效标记。
         </div>
-      </aside>
-    </div>
-  </section>
+        <p>
+          继电器只能通/断，不能连续调压。10 s 窗口的功率分辨率是 10%：例如 31.5% 对应 3.15 s 导通、6.85 s 断开。
+          窗口太短继电器动作太频繁，太长温度波动大，10 s 是折中。
+        </p>
+
+        <h3>采样与底层时序</h3>
+        <p>
+          DS18B20 是单总线器件，复位、读时隙、写时隙都是微秒级。代码用 Cortex-M3 的 DWT 周期计数器做微秒延时，
+          不占用定时器；同时把 12 位转换拆成“启动转换 → 等 800 ms（期间按键照常响应）→ 读取结果”，避免阻塞主循环。
+          12 位转换时间典型 750 ms，所以采样周期取 1 s；1 L 水的热惯性也远大于 1 s。
+        </p>
+      </section>
+
+      <section id="test">
+        <h2>测试</h2>
+        <p>
+          测试对象为 1 L 净水 + 100 W 无温控电热管。通过按键把设定值从 40 ℃ 调到 60 ℃，USART1 以 1 s 周期记录
+          <span class="mono">时间 / 温度 / 设定值 / 占空比</span>，共 2615 条原始样本，覆盖约 43.6 min。
+        </p>
+
+        <figure class="figure" data-lightbox>
+          <img src="../assets/img/water-temp-test-curve.svg" alt="40 到 60 摄氏度阶跃实测曲线：40 摄氏度段峰值 40.6 摄氏度，60 摄氏度段峰值 60.7 摄氏度，末段 59.3 到 59.5 摄氏度" width="1200" height="700">
+          <figcaption><span class="fig-label">图 4</span>40 → 60 ℃ 阶跃实测。红色阴影为判无效的数据区间；603–1200 s 因探头误触加热管，598 s 数据被剔除。</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>阶段</th><th>最大值 / 超调</th><th>最后 5 min 范围</th><th>均值 / 偏差</th><th>结论</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>40 ℃ 段</td>
+                <td>40.6 ℃ / +0.6 ℃</td>
+                <td>40.1–40.6 ℃（0.5 ℃ 峰峰值）</td>
+                <td>40.44 ℃ / +0.44 ℃</td>
+                <td>基本要求 ≤1 ℃ 满足</td>
+              </tr>
+              <tr>
+                <td>60 ℃ 段</td>
+                <td>60.7 ℃ / +0.7 ℃</td>
+                <td>59.3–60.7 ℃（1.4 ℃ 峰峰值）</td>
+                <td>59.4 ℃ / −0.6 ℃（末段 65 s）</td>
+                <td>基本要求 ≤1 ℃ 满足；0.2 ℃ 目标未完全达到</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note warn">
+          <strong>关于 0.2 ℃</strong>
+          <p>
+            任务书的发挥指标是“稳定后 5 min 内最大偏差 ≤0.2 ℃”。实测 60 ℃ 段最后 5 min 在 59.3–60.7 ℃ 之间，
+            峰峰值 1.4 ℃；最后 65 s 才收窄到 59.3–59.5 ℃（0.2 ℃ 峰峰值），末段偏差约 −0.6 ℃。
+            所以这个页面把 5 min 窗口的 1.4 ℃ 写出来，0.2 ℃ 只对应末段 65 s。
+          </p>
+        </div>
+
+        <p>
+          没达到 0.2 ℃ 的原因不是代码没跑通，而是几个真实的限制：
+        </p>
+        <ul>
+          <li><strong>继电器量化：</strong>10 s 窗口最小功率分辨率 10%，对应约 10 W；60 ℃ 附近维持功率只有约 30–35 W，调节是 30 W / 40 W 级别的台阶。</li>
+          <li><strong>测温滞后：</strong>DS18B20 有不锈钢探头热惯性，读数滞后于真实水温；无搅拌时加热管附近与水体中部存在温度分层。</li>
+          <li><strong>积分偏小：</strong>Ki = 0.0006 比较保守，残差收敛慢；60 ℃ 段末段仍有约 −0.6 ℃ 的偏差。</li>
+          <li><strong>加热管余热：</strong>继电器断开后管壁余热继续向水中释放，进一步加大波动。</li>
+        </ul>
+
+        <h3>数据质量</h3>
+        <p>
+          原始数据 2615 条，有效 1924 条；无效 691 条，占 26.4%。最大的一段无效数据是 603–1200 s（598 s）：
+          测试时探头被碰了一下、贴到加热管附近，读数瞬间虚高到 44.6 ℃，控制器误判“已经超温”而停止加热。
+          这段数据不是水温真实变化（100 W 加热 1 L 水每秒最多升约 0.02 ℃），所以标为无效，但在 CSV 里保留原始行和状态列；
+          图表上用阴影标出。其余无效段还包括 75–100 s、470–474 s、1560–1580 s 等异常跳变。
+        </p>
+
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead>
+              <tr><th>统计项</th><th>数量 / 比例</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>原始样本</td><td>2615 条</td><td>1 s/条，约 43.6 min</td></tr>
+              <tr><td>有效样本</td><td>1924 条</td><td>用于曲线与指标计算</td></tr>
+              <tr><td>无效样本</td><td>691 条 / 26.4%</td><td>探头误触、异常跳变；原始值保留在 CSV</td></tr>
+              <tr><td>主要无效区间</td><td>603–1200 s（598 s）</td><td>探头贴到加热管，读数虚高</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>测试视频</h3>
+        <figure class="video-figure">
+          <video controls preload="metadata" poster="../assets/media/water-temp-demo-poster.jpg" playsinline>
+            <source src="../assets/media/water-temp-demo.mp4" type="video/mp4">
+            你的浏览器不支持视频播放，可以<a href="../assets/media/water-temp-demo.mp4">下载这段视频</a>。
+          </video>
+          <figcaption>加热测试节选（24 s，原视频 60 s）：七段管显示在 60 ℃ 附近，用于展示整机运行状态；定量指标以上面的 1 s 串口数据为准。</figcaption>
+        </figure>
+
+        <h3>仿真与实测</h3>
+        <p>
+          代码里用 <span class="mono">#if SIMULATION</span> 留了一个编译开关：仿真时把“读 DS18B20”替换成一阶热模型计算值，
+          在 Keil 的 Logic Analyzer 里观察温度 <span class="mono">g_plot_T</span> 与设定值 <span class="mono">g_plot_Set</span>；
+          实物时切回真实传感器。模型取 C ≈ 4486 J/K、U·A ≈ 0.9 W/K、P = 100 W、环境 25 ℃。
+        </p>
+        <figure class="figure" data-lightbox>
+          <img src="../assets/img/keil-simulation.png" alt="Keil uVision5 逻辑分析仪中的 g_plot_T 与 g_plot_Set 曲线以及串口输出" width="1920" height="1080">
+          <figcaption><span class="fig-label">图 5</span>Keil 仿真截图：Logic Analyzer 观察温度与设定值，UART #1 打印 t / T / Set / duty。</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead>
+              <tr><th>项目</th><th>仿真（一阶热模型）</th><th>实测（1 L 水）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>超调</td><td>报告记录约 0.39 ℃</td><td>40 ℃ 段 0.6 ℃；60 ℃ 段 0.7 ℃</td></tr>
+              <tr><td>稳态误差</td><td>报告记录约 0.08 ℃</td><td>末段 65 s 波动 0.2 ℃；5 min 范围 1.4 ℃；末段偏差约 −0.6 ℃</td></tr>
+              <tr><td>模型覆盖</td><td>集中热容 + 线性散热</td><td>热分层、探头滞后、继电器量化、加热管余热</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          仿真帮我确认了前馈方向、PID 极性和限幅逻辑，但不能替代实测。真实对象有热分层、探头滞后、继电器量化，
+          这些都不在模型里；0.08 ℃ 不能当成实测。
+        </p>
+      </section>
+
+      <section id="issues">
+        <h2>遇到的问题</h2>
+        <div class="issue">
+          <h3>5 V 轨只有 3.4 V，3.3 V 掉到 2.4 V</h3>
+          <p>面包板电源模块用 5 V 输入时，5 V 输出只有约 3.4 V；STM32 板载稳压器跌出工作区，3V3 只剩 2.4 V，LCD 和数码管都发暗。</p>
+          <p class="fix">改用 9 V 适配器给电源模块，5 V 恢复正常；上电先量两条电源轨。</p>
+        </div>
+        <div class="issue">
+          <h3>LCD1602 只显示一排方块</h3>
+          <p>初始化时序按 4 位模式写了，但屏幕一直停在“一排方块”。CubeMX 只为配置过的引脚所在端口开时钟，而 LCD 的 RS/E 在 GPIOB 上。</p>
+          <p class="fix">在初始化里显式打开 GPIOA / GPIOB / GPIOC 时钟，LCD 正常显示。</p>
+        </div>
+        <div class="issue">
+          <h3>低电平触发档，继电器关不断</h3>
+          <p>模块跳线在 L 档时，无论 PA1 输出高低，继电器始终吸合。5 V 模块的光耦 LED 接在 +5 V 与 IN 之间，STM32 输出 3.3 V 时两端还有约 1.7 V 压差。</p>
+          <p class="fix">跳线改到 H（高电平触发）档；3.3 V 足以可靠开/关，复位时 PA1 默认低电平，继电器自动断开。</p>
+        </div>
+        <div class="issue">
+          <h3>探头贴到加热管，数据瞬间虚高</h3>
+          <p>测试中探头被碰了一下，读数跳到 44.6 ℃，控制器误判超温并停止加热，导致 603–1200 s 共 598 s 数据不可用。</p>
+          <p class="fix">把探头固定在水体中部、离加热管 3–5 cm；该段数据判无效但保留原始行，最终剔除 691 条（26.4%），图上阴影标注。</p>
+        </div>
+        <div class="issue">
+          <h3>TM1637 数码管完全不亮</h3>
+          <p>供电、接线、CLK/DIO 时序都查过，代码和引脚也换过，仍不亮。最后换了一块同型号模块，正常。</p>
+          <p class="fix">更换模块。软件、供电、接线都排除后，要怀疑器件本身。</p>
+        </div>
+        <div class="issue">
+          <h3>轻触按键选成了贴片封装</h3>
+          <p>原理图里“6×6 轻触开关”既有直插也有贴片，误选了 SMD 封装；板子回来是平焊盘，手上却是直插按键。</p>
+          <p class="fix">重新购买对应封装 / 飞线处理；之后画板前逐个点开封装确认。</p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>限制</h2>
+        <ul>
+          <li><strong>0.2 ℃ 指标没有在 5 min 窗口内完全达到：</strong>实测 60 ℃ 段 5 min 峰峰值 1.4 ℃，末段 65 s 才收窄到 0.2 ℃。</li>
+          <li><strong>无搅拌：</strong>加热管附近水温高、水体边缘低，DS18B20 单点读数不能代表整体平均温度；需要加小水泵循环或磁力搅拌。</li>
+          <li><strong>继电器寿命与噪声：</strong>10 s 窗口意味着每小时约 360 次动作；长时间运行应改用固态继电器或过零触发可控硅。</li>
+          <li><strong>安全防护：</strong>220 V 加热管没有防干烧、超温熔断和外壳；当前是课程实验平台，必须在有人值守、带漏电保护的条件下使用。</li>
+          <li><strong>参数依赖对象：</strong>前馈的 U·A 和热容 C 是针对 1 L 水 + 100 W 整定的；换水量、容器或环境温度后需要重新整定。</li>
+        </ul>
+      </section>
+
+      <section id="files">
+        <h2>代码与资料</h2>
+        <p>
+          STM32 代码单独放在一个 GitHub 仓库里，下载的是 Keil 工程和固件，不是网页代码。
+        </p>
+        <div class="repo-link">
+          <strong>GitHub 代码仓库</strong>
+          <a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control" target="_blank" rel="noopener">github.com/yunshengcyc-coder/stm32-water-temperature-control</a>
+        </div>
+        <ul class="file-list">
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/project/STM32F103_WaterTemp_KeilProject.zip" target="_blank" rel="noopener">完整 Keil 工程打包</a><span class="file-meta">ZIP · 约 17 MB</span></li>
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/firmware/user_app.c" target="_blank" rel="noopener">user_app.c — 应用层代码</a><span class="file-meta">C · 470 行</span></li>
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/firmware/main.c" target="_blank" rel="noopener">main.c — 初始化与主循环</a><span class="file-meta">C</span></li>
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/firmware/WaterTemp_Test.hex" target="_blank" rel="noopener">已编译固件</a><span class="file-meta">HEX</span></li>
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/data/water-temp-test.csv" target="_blank" rel="noopener">40→60 ℃ 实测数据</a><span class="file-meta">CSV · 2615 行</span></li>
+          <li><a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control/blob/main/hardware/BOM.csv" target="_blank" rel="noopener">元件清单</a><span class="file-meta">CSV</span></li>
+        </ul>
+      </section>
+
+      <nav class="project-nav" aria-label="项目导航">
+        <a href="../water-level-controller/index.html">← 水位控制器</a>
+        <a class="next" href="../index.html#projects">全部项目 →</a>
+      </nav>
+    </article>
+  </div>
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">陈勇昌<span>.</span></div>
-        <p class="footer-note">
-          海南大学 · 自动化 · 2024 级本科在读。关注硬件、嵌入式控制与设备调试，正在寻找能把手上的理论变成可靠实物的工作机会。
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4>PROJECTS</h4>
-        <a href="../water-level-controller/index.html">水位控制器</a>
-        <a href="../water-temperature-control/index.html">水温闭环控制系统</a>
-      </div>
-      <div class="footer-col">
-        <h4>LINKS</h4>
-        <a href="https://github.com/yunshengcyc-coder" target="_blank" rel="noopener">GitHub 主页 ↗</a>
-        <a href="https://github.com/yunshengcyc-coder/yunshengcyc-coder.github.io" target="_blank" rel="noopener">项目仓库 ↗</a>
-        <a href="../index.html">返回首页</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 陈勇昌 · Portfolio</span>
-      <span>Built as a static site · No trackers</span>
-    </div>
+  <div class="container footer-inner">
+    <span>陈勇昌 · 项目记录 · 最后更新 2026 年 12 月</span>
+    <span>
+      <a href="../index.html">首页</a> ·
+      <a href="https://github.com/yunshengcyc-coder/stm32-water-temperature-control" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
 </footer>
 
-<button class="to-top" type="button" aria-label="返回顶部">↑</button>
 <script src="../assets/js/main.js"></script>
 </body>
 </html>
